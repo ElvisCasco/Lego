@@ -7,6 +7,7 @@ The [Pybricks StarterBot](https://pybricks.com/learn/building-a-robot/spike-prim
 | File | Description |
 | --- | --- |
 | [setup_prime.py](setup_prime.py) | Starter program by Pybricks: checks the robot without the remote by driving in a square |
+| [StarterBot_Spike.llsp3](StarterBot_Spike.llsp3) | The same starter program saved as a LEGO SPIKE app project (see the note [below](#test-the-robot-first-setup_primepy)) |
 | [starterbot_remote_RemoteX.py](starterbot_remote_RemoteX.py) | Program for the remote (**RemoteX**): reads the two levers and broadcasts their angles |
 | [starterbot_remote_RobotX_arcade.py](starterbot_remote_RobotX_arcade.py) | Program for the robot (**RobotX**): receives the angles, drives, and reacts to the sensors |
 | [starterbot_remote.io](starterbot_remote.io) | 3D model of the remote, for [BrickLink Studio](https://www.bricklink.com/v3/studio/download.page) |
@@ -42,6 +43,10 @@ This is the official Pybricks starter program, included unmodified. Use it to ch
 To run it, place the robot on the floor with about half a meter of free space around it, connect to its hub in [Pybricks Code](https://code.pybricks.com) and start the program. If the robot does not drive in a square, check the motor cables on ports A and B.
 
 The long first line of the file (`# pybricks blocks file:...`) stores the visual block version of the program for Pybricks Code. The Python code below it is what runs on the hub. The remote control programs do not need this file.
+
+### SPIKE app version: `StarterBot_Spike.llsp3`
+
+This project contains the same code as `setup_prime.py` and opens in the LEGO Education SPIKE app, where you can read the program. It uses the Pybricks library, which the standard LEGO firmware does not include, so it is not expected to run from the SPIKE app. To drive the robot, run `setup_prime.py` from Pybricks Code instead.
 
 ## How to run the remote control
 
