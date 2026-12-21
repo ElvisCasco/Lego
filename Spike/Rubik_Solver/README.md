@@ -1,0 +1,83 @@
+# Rubik's Cube solver with a five-face scan
+
+A program for [PrimeCuber](https://mindcuber.com/primecuber/primecuber.html), the LEGO SPIKE Prime robot by David Gilday that solves the Rubik's Cube. This version scans five faces instead of six and works out the last one, so the scan takes less time.
+
+The robot, the solving method and the original program are David Gilday's work. This is a modified version of PrimeCuber v2p1.
+
+## Contents
+
+| File | Description |
+| --- | --- |
+| [Rubik_5face.llsp3](Rubik_5face.llsp3) | The program as a LEGO Education SPIKE app project |
+| [Rubik_5face.py](Rubik_5face.py) | The same program as plain Python, to read it without the app |
+
+## What you need
+
+- LEGO Education SPIKE Prime set (45678)
+- The robot, built with the [PrimeCuber building instructions](https://mindcuber.com/primecuber/primecuber.html) (v1.0, for set 45678)
+- The LEGO Education SPIKE app, version 3
+- A standard 3×3 Rubik's Cube
+
+| Port | Device |
+| --- | --- |
+| A | Color sensor |
+| B | Scan motor (moves the color sensor) |
+| C | Distance sensor |
+| D | Turntable motor |
+| F | Tilt motor |
+
+## How to run it
+
+1. Open `Rubik_5face.llsp3` in the SPIKE app and connect the hub.
+2. Put the cube in the robot and line up the turntable. Do this **before** starting: this version does not wait for the cube to be inserted.
+3. Start the program. The robot scans the cube, solves it and stops.
+
+If something is not connected, a pixel lights up on the hub and the console shows which port to check.
+
+## What is different from the original
+
+| | Original v2p1 | This version |
+| --- | --- | --- |
+| Faces scanned | 6 | 5, plus the last one when needed |
+| Start | Waits for a cube to be inserted | The cube must already be in place |
+| After solving | Waits for the next cube | Stops |
+| Scan speed | Starts from the same speed each time | Remembers the speed that worked |
+| Scramble option | Yes | No |
+
+**How the five-face scan works.** The stickers on five faces are usually enough to know what is on the sixth. The program calculates it with four different color settings. It scans the sixth face as well if more than one cube is possible or if the settings disagree. In simulations, about 1 in 10 well-mixed cubes needed the sixth face even with perfect color readings.
+
+## Adjustments
+
+These settings are in the robot control part, near the end of the program:
+
+| Problem | Change |
+| --- | --- |
+| The cube is sometimes left unsolved | `USE_FIVE_FACES = False`, to always scan six faces |
+| Colors are misread | Lower `SCAN_TURN_SPEED` |
+| Many "Scan speed" lines in the console | Raise `SCAN_START_PAUSE_MS` (150 in the previous version) |
+| The robot scans more slowly than it could | Set `SCAN_SPEED_PROBE = 10` for a few runs |
+| The cube is thrown or moved when tilting | Lower `TILT_ACCELERATION` |
+| Faces are misaligned after turning | Lower `TURN_ACCELERATION` |
+
+**Fewer moves (optional).** The author offers large lookup tables that reduce the average solution from about 42 to about 31 moves. They are 40 small programs in the [PrimeCuber v2p1 download](https://mindcuber.com/primecuber/primecuber.html), run one by one in order. This version uses them automatically if they are installed.
+
+## Limitations
+
+- Five faces give less protection against misread colors than six. A misread edge sticker can occasionally still look like a valid cube, and the robot then makes the wrong moves.
+- "Solved!!" means that all the moves were made. The robot does not scan the cube again to check, so it does not notice if a turn slipped.
+- The latest changes were tested in simulation, not yet on the robot.
+
+## Sources
+
+| Source | Used for |
+| --- | --- |
+| [PrimeCuber](https://mindcuber.com/primecuber/primecuber.html), David Gilday (mindcuber.com) | Robot design, building instructions, original program and lookup tables |
+| [Primecuber - The LEGO SPIKE Prime Rubik's cube solver](https://www.youtube.com/watch?v=4PlHQtcdYII), Antons Mindstorms | Video about the robot |
+| [PrimeCuber with LEGO® Education SPIKE™ Prime](https://www.youtube.com/watch?v=9Zdzz665-JE), Yellow Brick Lab | Video about the robot |
+| [SPIKE 3 Python documentation](https://tuftsceeo.github.io/SPIKEPythonDocs/SPIKE3.html), Tufts CEEO | Motor, sensor and hub commands |
+
+## License
+
+The original software is © 2021-2023 David Gilday and "may be used for any non-commercial purpose providing that the original author is acknowledged". The same condition applies to this modified version. The building instructions and the original download are linked, not copied.
+
+LEGO® and SPIKE™ are trademarks of the LEGO Group, and Rubik's Cube is a trademark of Rubik's Brand Limited. Neither company sponsors, authorizes or endorses this project.

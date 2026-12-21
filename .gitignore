@@ -9,6 +9,14 @@
 /Pybricks/*
 !/Pybricks/StarterBot/
 
+!/Spike/
+/Spike/*
+!/Spike/Rubik_Solver/
+/Spike/Rubik_Solver/*
+!/Spike/Rubik_Solver/README.md
+!/Spike/Rubik_Solver/Rubik_5face.py
+!/Spike/Rubik_Solver/Rubik_5face.llsp3
+
 # --- Kept local: third-party files, linked from the READMEs instead ---
 /Pybricks/StarterBot/starterbot-spike-prime-instructions.pdf
 
