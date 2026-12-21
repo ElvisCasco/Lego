@@ -4,6 +4,8 @@ A program for [PrimeCuber](https://mindcuber.com/primecuber/primecuber.html), th
 
 The robot, the solving method and the original program are David Gilday's work. This is a modified version of PrimeCuber v2p1.
 
+**Building instructions:** [PrimeCuber-v1p0.pdf](https://mindcuber.com/primecuber/PrimeCuber-v1p0.pdf) (25 MB, on David Gilday's website)
+
 ## Contents
 
 | File | Description |
