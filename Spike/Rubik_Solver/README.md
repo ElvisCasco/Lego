@@ -14,7 +14,7 @@ The robot, the solving method and the original program are David Gilday's work. 
 ## What you need
 
 - LEGO Education SPIKE Prime set (45678)
-- The robot, built with the [PrimeCuber building instructions](https://mindcuber.com/primecuber/primecuber.html) (v1.0, for set 45678)
+- The robot, built with David Gilday's [PrimeCuber building instructions (PDF, 25 MB)](https://mindcuber.com/primecuber/PrimeCuber-v1p0.pdf)
 - The LEGO Education SPIKE app, version 3
 - A standard 3×3 Rubik's Cube
 
@@ -59,7 +59,7 @@ These settings are in the robot control part, near the end of the program:
 | The cube is thrown or moved when tilting | Lower `TILT_ACCELERATION` |
 | Faces are misaligned after turning | Lower `TURN_ACCELERATION` |
 
-**Fewer moves (optional).** The author offers large lookup tables that reduce the average solution from about 42 to about 31 moves. They are 40 small programs in the [PrimeCuber v2p1 download](https://mindcuber.com/primecuber/primecuber.html), run one by one in order. This version uses them automatically if they are installed.
+**Fewer moves (optional).** The author offers large lookup tables that reduce the average solution from about 42 to about 31 moves. They are 40 small programs in the [PrimeCuber v2p1 download (ZIP)](https://mindcuber.com/primecuber/PrimeCuber-v2p1.zip), run one by one in order. This version uses them automatically if they are installed.
 
 ## Limitations
 
