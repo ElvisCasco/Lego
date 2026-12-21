@@ -10,14 +10,17 @@ The [Pybricks StarterBot](https://pybricks.com/learn/building-a-robot/spike-prim
 | [starterbot_remote_RemoteX.py](starterbot_remote_RemoteX.py) | Program for the remote (**RemoteX**): reads the two levers and broadcasts their angles |
 | [starterbot_remote_RobotX_arcade.py](starterbot_remote_RobotX_arcade.py) | Program for the robot (**RobotX**): receives the angles, drives, and reacts to the sensors |
 | [starterbot_remote.io](starterbot_remote.io) | 3D model of the remote, for [BrickLink Studio](https://www.bricklink.com/v3/studio/download.page) |
+| [starterbot_remote_building_instructions.pdf](starterbot_remote_building_instructions.pdf) | Building instructions for the remote, in 10 steps, exported from the Studio model |
 | [starterbot_remote_instructions.pdf](starterbot_remote_instructions.pdf) | One-page operating guide (not building steps) |
 
 The robot's building instructions are on the [Pybricks website](https://pybricks.com/learn/building-a-robot/spike-prime/).
 
+The remote's instructions show the teal MINDSTORMS Robot Inventor hub. The yellow SPIKE Prime hub has the same shape and ports, so either one works. The cables are not shown: connect the left lever motor to port E and the right one to port F.
+
 ## What you need
 
 - The StarterBot, built from the LEGO Education SPIKE Prime set (45678)
-- A second SPIKE Prime hub and two more motors for the remote
+- A second hub (SPIKE Prime or MINDSTORMS Robot Inventor) and two more medium motors for the remote
 - Pybricks firmware 4.0 or later on both hubs, which the `BLERadio` class requires
 
 | Port | RobotX (robot) | RemoteX (remote) |
