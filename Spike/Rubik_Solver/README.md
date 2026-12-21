@@ -88,11 +88,14 @@ These settings are in the robot control part, near the end of the program:
 
 **Fewer moves (optional).** The author offers large lookup tables that reduce the average solution from about 42 to about 31 moves. They are 40 small programs in the [PrimeCuber v2p1 download (ZIP)](https://mindcuber.com/primecuber/PrimeCuber-v2p1.zip), run one by one in order. This version uses them automatically if they are installed.
 
+## Status
+
+Tested on the robot in December 2026 with the SPIKE app 3.6: the robot scanned and solved the cube. The changes were also checked in simulations with thousands of cubes.
+
 ## Limitations
 
 - Five faces give less protection against misread colors than six. A misread edge sticker can occasionally still look like a valid cube, and the robot then makes the wrong moves.
 - "Solved!!" means that all the moves were made. The robot does not scan the cube again to check, so it does not notice if a turn slipped.
-- The latest changes were tested in simulation, not yet on the robot.
 
 ## Sources
 
