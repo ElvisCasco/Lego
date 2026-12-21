@@ -46,6 +46,8 @@ The long first line of the file (`# pybricks blocks file:...`) stores the visual
 
 ### SPIKE app version: `StarterBot_Spike.llsp3`
 
+To switch a hub between Pybricks and LEGO's firmware, including the Windows driver fix for "No compatible devices found", see [If the SPIKE app does not recognize the hub](../../Spike/Rubik_Solver/README.md#if-the-spike-app-does-not-recognize-the-hub).
+
 This project makes the robot drive the same square, written with LEGO's own Python commands. Use it if your hub has the standard LEGO firmware.
 
 1. Open the file in the [LEGO Education SPIKE app](https://spike.legoeducation.com/) (version 3).

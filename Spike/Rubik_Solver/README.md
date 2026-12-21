@@ -36,6 +36,31 @@ The robot, the solving method and the original program are David Gilday's work. 
 
 If something is not connected, a pixel lights up on the hub and the console shows which port to check.
 
+## If the SPIKE app does not recognize the hub
+
+The SPIKE app only works with LEGO's own firmware on the hub. If the hub has [Pybricks](https://pybricks.com) firmware, or another program is using it, the app does not see it.
+
+**1. Free the connection.** Only one program can use the hub at a time. Close any browser tab connected to the hub (such as [code.pybricks.com](https://code.pybricks.com)), close the SPIKE app completely (in Task Manager, if needed), unplug the hub, and turn it off and on again.
+
+**2. Restore LEGO's firmware.** If the hub has Pybricks firmware:
+
+1. Open [code.pybricks.com](https://code.pybricks.com) in Edge or Chrome.
+2. Open the **Tools** menu and click **Restore official LEGO firmware**.
+3. Choose the SPIKE Prime / MINDSTORMS Robot Inventor hub and follow the on-screen steps. To put the hub in update mode, turn it off, hold the Bluetooth button while plugging in the USB cable, and release it when the Bluetooth light flashes in different colors.
+4. Select the hub, click **Connect** and wait until the update finishes. Do not unplug the hub during the update.
+
+**3. If Pybricks says "No compatible devices found" (Windows).** Windows has no driver for the hub in update mode. In Device Manager it appears as "LEGO Technic Large Hub in DFU Mode" with error code 28. Install the driver with [Zadig](https://zadig.akeo.ie):
+
+1. Put the hub in update mode, then download and run Zadig.
+2. Choose **LEGO Technic Large Hub in DFU Mode**. If it is not listed, open **Options → List All Devices**.
+3. Check that the USB ID is **0694 0011**, so that you do not replace the driver of another device.
+4. Select **WinUSB** and click **Install Driver**.
+5. Go back to step 2 and restore the firmware.
+
+This is only needed once per computer. Afterwards, connect the hub in the SPIKE app with a USB cable and accept the hub update if the app offers it.
+
+To use Pybricks programs again later, install Pybricks the same way from **Tools → Install Pybricks Firmware** ([guide](https://pybricks.com/learn/getting-started/install-pybricks/)).
+
 ## What is different from the original
 
 | | Original v2p1 | This version |
@@ -73,6 +98,8 @@ These settings are in the robot control part, near the end of the program:
 
 | Source | Used for |
 | --- | --- |
+| [Install Pybricks and restore the original firmware](https://pybricks.com/learn/getting-started/install-pybricks/), Pybricks | Switching the hub's firmware |
+| [Zadig](https://zadig.akeo.ie) | USB driver for the hub in update mode on Windows |
 | [PrimeCuber](https://mindcuber.com/primecuber/primecuber.html), David Gilday (mindcuber.com) | Robot design, building instructions, original program and lookup tables |
 | [Primecuber - The LEGO SPIKE Prime Rubik's cube solver](https://www.youtube.com/watch?v=4PlHQtcdYII), Antons Mindstorms | Video about the robot |
 | [PrimeCuber with LEGO® Education SPIKE™ Prime](https://www.youtube.com/watch?v=9Zdzz665-JE), Yellow Brick Lab | Video about the robot |
