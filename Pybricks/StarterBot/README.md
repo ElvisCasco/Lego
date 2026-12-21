@@ -6,6 +6,7 @@ The [Pybricks StarterBot](https://pybricks.com/learn/building-a-robot/spike-prim
 
 | File | Description |
 | --- | --- |
+| [setup_prime.py](setup_prime.py) | Starter program by Pybricks: checks the robot without the remote by driving in a square |
 | [starterbot_remote_RemoteX.py](starterbot_remote_RemoteX.py) | Program for the remote (**RemoteX**): reads the two levers and broadcasts their angles |
 | [starterbot_remote_RobotX_arcade.py](starterbot_remote_RobotX_arcade.py) | Program for the robot (**RobotX**): receives the angles, drives, and reacts to the sensors |
 | [starterbot_remote.io](starterbot_remote.io) | 3D model of the remote, for [BrickLink Studio](https://www.bricklink.com/v3/studio/download.page) |
@@ -28,7 +29,18 @@ The robot's building instructions are on the [Pybricks website](https://pybricks
 | E | | Left lever |
 | F | | Right lever |
 
-## How to run it
+## Test the robot first: `setup_prime.py`
+
+This is the official Pybricks starter program, included unmodified. Use it to check a newly built robot before adding the remote. It runs on the robot hub alone and does two things:
+
+1. **Sets up the robot.** It defines the motors on ports A and B, the color sensor on C and the distance sensor on D. It also sets the wheel diameter (56 mm) and the distance between the wheels (128 mm), which Pybricks uses to calculate distances and turns.
+2. **Drives in a square.** It moves forward 250 mm and turns 90°, four times. The sensors are set up but not used.
+
+To run it, place the robot on the floor with about half a meter of free space around it, connect to its hub in [Pybricks Code](https://code.pybricks.com) and start the program. If the robot does not drive in a square, check the motor cables on ports A and B.
+
+The long first line of the file (`# pybricks blocks file:...`) stores the visual block version of the program for Pybricks Code. The Python code below it is what runs on the hub. The remote control programs do not need this file.
+
+## How to run the remote control
 
 1. Turn on both hubs and open [Pybricks Code](https://code.pybricks.com).
 2. Connect to the remote hub and run `starterbot_remote_RemoteX.py`. Its light turns blue.
@@ -59,12 +71,12 @@ If the sensors do not react, check that the color sensor is on port C and the di
 | Source | Used for |
 | --- | --- |
 | [SPIKE Prime StarterBot](https://pybricks.com/learn/building-a-robot/spike-prime/), Pybricks | Robot design and building instructions |
-| [setup_prime.py](https://pybricks.com/assets/programs/setup_prime.py), Pybricks | Starter program: ports and motor directions |
+| [setup_prime.py](https://pybricks.com/assets/programs/setup_prime.py), Pybricks | Starter program, included here unmodified; also the basis for the ports and motor directions |
 | [Remote controlling LEGO Technic Mars Rover Perseverance](https://www.antonsmindstorms.com/2023/11/16/remote-controlling-lego-technic-mars-rover-perseverance-with-mindstorms-robot-inventor/), Anton's Mindstorms | Basis for the lever remote: self-centering motors, deadzone and speed scaling |
 | [Messaging documentation](https://docs.pybricks.com/en/latest/messaging/index.html), Pybricks | `BLERadio` reference for hub-to-hub communication |
 
 Further reading: [Hub to hub communication using data broadcasting](https://pybricks.com/projects/tutorials/wireless/hub-to-hub/broadcast/) and [Learn Pybricks](https://pybricks.com/learn/).
 
-The Pybricks building instructions and starter program are linked rather than copied, because [Pybricks reserves all rights](https://pybricks.com/legal/) to its website content.
+`setup_prime.py` is © Pybricks and is included with credit to its authors. The building instructions are linked rather than copied. See the [Pybricks legal page](https://pybricks.com/legal/) for the terms that apply to its content.
 
 LEGO® is a trademark of the LEGO Group, which does not sponsor, authorize or endorse this project.

@@ -10,9 +10,6 @@
 !/Pybricks/StarterBot/
 
 # --- Kept local: third-party files, linked from the READMEs instead ---
-/Pybricks/StarterBot/setup_prime.py
 /Pybricks/StarterBot/starterbot-spike-prime-instructions.pdf
 
-# --- Kept local: not needed ---
-/Pybricks/StarterBot/starterbot_sensor_test_RobotX.py
 __pycache__/
