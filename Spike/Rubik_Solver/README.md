@@ -69,9 +69,11 @@ To use Pybricks programs again later, install Pybricks the same way from **Tools
 | --- | --- | --- |
 | Faces scanned | 6 | 5, plus the last one when needed |
 | Start | Waits for a cube to be inserted | The cube must already be in place |
-| After solving | Waits for the next cube | Stops |
+| After solving | Waits for the next cube | Scans all six faces to check the cube is solved, solves again if not, then stops |
 | Scan speed | Starts from the same speed each time | Remembers the speed that worked |
 | Scramble option | Yes | No |
+
+**How the check scan works.** After the last move, the robot scans all six faces of the real cube. If every face is one color, it shows "Solved!!". If not, for example because a turn slipped or a color was misread, the console shows how many stickers are out of place and the cube as it was read. The robot then solves again from that scan, without scanning a second time. It stops after `MAX_SOLVE_ATTEMPTS` tries (3) and shows "Not solved". The check adds one six-face scan to each solve.
 
 **How the five-face scan works.** The stickers on five faces are usually enough to know what is on the sixth. The program calculates it with four different color settings. It scans the sixth face as well if more than one cube is possible or if the settings disagree. In simulations, about 1 in 10 well-mixed cubes needed the sixth face even with perfect color readings.
 
@@ -82,6 +84,7 @@ These settings are in the robot control part, near the end of the program:
 | Problem | Change |
 | --- | --- |
 | The cube is sometimes left unsolved | `USE_FIVE_FACES = False`, to always scan six faces |
+| The final check takes too long | `VERIFY_SOLVE = False` ("Solved!!" then only means that all the moves were made) |
 | Colors are misread | Lower `SCAN_TURN_SPEED` |
 | Many "Scan speed" lines in the console | Raise `SCAN_START_PAUSE_MS` (150 in the previous version) |
 | The robot scans more slowly than it could | Set `SCAN_SPEED_PROBE = 10` for a few runs |
@@ -97,7 +100,7 @@ Tested on the robot in December 2026 with the SPIKE app 3.6: the robot scanned a
 ## Limitations
 
 - Five faces give less protection against misread colors than six. A misread edge sticker can occasionally still look like a valid cube, and the robot then makes the wrong moves.
-- "Solved!!" means that all the moves were made. The robot does not scan the cube again to check, so it does not notice if a turn slipped.
+- The check scan reads the colors again. A cube that is not solved could still pass it only if a color is misread in a way that hides the mistake, which is unlikely.
 
 ## Sources
 

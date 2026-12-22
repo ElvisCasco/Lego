@@ -5060,6 +5060,12 @@ LIGHTNESS_TRIES = (0, 1, 2, 4)  # how much brightness counts. All are compared
 # between attempts: each new attempt scans it again and solves what it finds.
 MAX_SOLVE_ATTEMPTS = 3
 
+# Check scan: after the moves, scan all six faces of the real cube to check it
+# is solved. If it is not (a turn slipped or a color was misread), the robot
+# solves again from this scan, up to MAX_SOLVE_ATTEMPTS. False skips the check
+# (faster, but "Solved!!" then only means that all the moves were made).
+VERIFY_SOLVE = True
+
 # Pause after the motors reset, to let the robot settle before scanning
 START_DELAY_MS = 500
 
@@ -5088,6 +5094,8 @@ class primecuber():
         self.scan_down     = 3
         self.scan_front    = 2
         self.attempts      = 0
+        # True when the last check scan can be used for the next attempt
+        self.have_scan     = False
         self.c             = cube()
         self.cm            = cm
         self.c.alloc_colors()
@@ -5333,13 +5341,14 @@ class primecuber():
                 return d0
         return -1
 
-    async def ScanCube(self):
-        # Scans five faces and works out the sixth. If that fails, scans the
-        # sixth face too. Up to three tries. Returns True if the cube is usable.
+    async def ScanCube(self, five=USE_FIVE_FACES, tries=3):
+        # Scans five faces and works out the sixth (if five is True). If that
+        # fails, scans the sixth face too. Up to tries scans. Returns True if
+        # the cube is usable.
         c = self.c
         found = False
         scan = 0
-        while not found and scan < 3:
+        while not found and scan < tries:
             scan_start = time.ticks_ms()
             scan += 1
             await self.ScanFace(0, 4, False)
@@ -5349,7 +5358,7 @@ class primecuber():
             await self.ScanFace(3, 6)
             await self.TurnRotate(1)
             await self.ScanFace(5, 4)
-            if USE_FIVE_FACES:
+            if five:
                 self.Show(self.SCRAMBLED_CUBE)
                 self.Eyes(5,5,5,5)
                 work_start = time.ticks_ms()
@@ -5403,7 +5412,7 @@ class primecuber():
                     if c.valid_positions():
                         found = True
                         break
-            if not found and scan == 3 and t >= 0:
+            if not found and scan == tries and t >= 0:
                 found = c.determine_colors(t)
         return found
 
@@ -5443,18 +5452,52 @@ class primecuber():
                 mvn += 1
             await self.TurnTurn(mr, mrn)
 
+    def CountUnsolved(self):
+        # Stickers that do not match the center of their face
+        n = 0
+        for f in range(NFACE):
+            for o in range(2*NSIDE):
+                if self.c.pce[f][o] != f:
+                    n += 1
+        return n
+
+    async def VerifyCube(self):
+        # Scans all six faces of the real cube. Returns True if it is solved.
+        # If it is not, but the scan is usable, keeps the scan so the next
+        # attempt can solve from it without scanning again.
+        print("Checking the cube...")
+        self.Eyes(9,9,9,9)
+        found = await self.ScanCube(False, 1)
+        if found and self.c.solved():
+            print("Check scan: the cube is solved")
+            return True
+        if found:
+            print("Check scan: NOT solved, "+str(self.CountUnsolved())+" stickers out of place:")
+            self.c.display()
+            self.have_scan = True
+        else:
+            print("Check scan: could not read the colors")
+        return False
+
     async def SolveCube(self):
         # The cube is already in the robot. Returns True when the program should
         # stop: the cube has been solved or the attempts have run out. Returns
-        # False to scan and solve again straight away.
+        # False to solve again straight away.
         solved = False
         c = self.c
         light.color(light.POWER, ORANGE)
         light_matrix.show_image(IMAGE_WORKING)
         await runloop.sleep_ms(START_DELAY_MS)
-        print("Scanning cube...")
         ms = time.ticks_ms()
-        if await self.ScanCube():
+        if self.have_scan:
+            # The check scan of the last attempt is used: no new scan needed
+            print("Solving from the check scan...")
+            self.have_scan = False
+            scanned = True
+        else:
+            print("Scanning cube...")
+            scanned = await self.ScanCube()
+        if scanned:
             self.Eyes(9,0,9)
             c.solve(2000)
             self.Show(self.SOLVED_CUBE)
@@ -5465,7 +5508,7 @@ class primecuber():
             # the front when all six faces were scanned)
             await self.MakeMoves(self.scan_down, self.scan_front)
             ms = time.ticks_diff(time.ticks_ms(), ms)//100
-            print("SOLVED: "+str(c.mv_n)+" turns "+str(ms//10)+"."+str(ms%10)+"s")
+            print("Moves done: "+str(c.mv_n)+" turns "+str(ms//10)+"."+str(ms%10)+"s")
             light.color(light.POWER, GREEN)
             await self.TiltAway()
             await runloop.sleep_ms(500)
@@ -5473,27 +5516,39 @@ class primecuber():
             self.Eyes(9,9,9,9)
             if c.mv_n > 0:
                 await self.TurnRotate(-6)
-            # Replay the moves on the scanned colors to confirm they solve it.
-            # This does not check the real cube: a turn that slipped is not noticed
-            c.solve_apply()
-            solved = c.solved()
+            if VERIFY_SOLVE:
+                solved = await self.VerifyCube()
+            else:
+                # Replay the moves on the scanned colors. This does not check
+                # the real cube: a turn that slipped is not noticed
+                c.solve_apply()
+                solved = c.solved()
         else:
             print("Scan error:")
             c.display()
-            await self.run_to(self.motor_scan, self.motor_scan_base, 100)
+        if not solved and self.attempts+1 >= MAX_SOLVE_ATTEMPTS:
+            # Last attempt: the check scan will not be used
+            self.have_scan = False
+        if not self.have_scan:
+            # Back to the start position, ready for a new scan or the end
+            await self.run_to(self.motor_scan, self.motor_scan_base, self.SPEED_100)
             await self.TiltReset()
         while (motor.velocity(self.motor_scan) != 0 or
                motor.velocity(self.motor_turn) != 0 or
                motor.velocity(self.motor_tilt) != 0):
             await runloop.sleep_ms(1)
-        motor.stop(self.motor_scan)
-        motor.stop(self.motor_turn)
-        motor.stop(self.motor_tilt)
+        if not self.have_scan:
+            motor.stop(self.motor_scan)
+            motor.stop(self.motor_turn)
+            motor.stop(self.motor_tilt)
         light_matrix.show_image(IMAGE_FINISHED)
         if solved:
             self.Eyes()
             self.SaveScanSpeed()
-            print("Solved!! (all moves done; the cube is not scanned again to check)")
+            if VERIFY_SOLVE:
+                print("Solved!! (checked by scanning the cube)")
+            else:
+                print("Solved!! (all moves done; the cube is not scanned again to check)")
             await light_matrix.write("Solved!!")
             return True
         self.attempts += 1
@@ -5502,7 +5557,7 @@ class primecuber():
             print("Not solved after "+str(self.attempts)+" attempts: check the colors and the cube")
             await light_matrix.write("Not solved")
             return True
-        print("Not solved yet: scanning again...")
+        print("Not solved yet: trying again...")
         return False
 
 #-----------------------------------------------------------------------------
@@ -5519,7 +5574,8 @@ async def main():
     pc = primecuber()
     await pc.Init()
     # Keep going until the cube is solved or the attempts run out, then stop the
-    # program. After a scan error or a failed solve, carry on with the same cube.
+    # program. After a scan error or a failed check scan, carry on with the
+    # same cube.
     while not await pc.SolveCube():
         pass
     print("Program finished")
