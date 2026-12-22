@@ -40,6 +40,8 @@ If something is not connected, a pixel lights up on the hub and the console show
 
 The SPIKE app only works with LEGO's own firmware on the hub. If the hub has [Pybricks](https://pybricks.com) firmware, or another program is using it, the app does not see it.
 
+**First, check the USB cable.** Make sure the cable is pushed fully into both the hub and the computer. A loose cable looks like a connection problem: the SPIKE app keeps showing its spinning "connecting" animation, and Windows does not see the hub at all (no device sound, nothing new in Device Manager). Also use a cable that carries data, not a charge-only cable.
+
 **1. Free the connection.** Only one program can use the hub at a time. Close any browser tab connected to the hub (such as [code.pybricks.com](https://code.pybricks.com)), close the SPIKE app completely (in Task Manager, if needed), unplug the hub, and turn it off and on again.
 
 **2. Restore LEGO's firmware.** If the hub has Pybricks firmware:
