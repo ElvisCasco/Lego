@@ -19,7 +19,7 @@ Everything for this robot comes from Pybricks, so this folder only describes it.
 
 ## Building notes
 
-- **Page 2, step 5:** the small teal ball and the teal tube that slide onto the red axle under the frame are not necessary. When we built the robot, it worked without them, so you can leave them out.
+- **Page 2, step 5:** the small teal ball and the teal tube that slide onto the red axle under the frame are not necessary: nothing else in the build depends on them, so you can leave them out.
 
 ## What you need
 
