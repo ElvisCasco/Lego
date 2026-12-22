@@ -8,6 +8,9 @@
 !/Pybricks/
 /Pybricks/*
 !/Pybricks/StarterBot/
+!/Pybricks/Ball_Balancer/
+/Pybricks/Ball_Balancer/*
+!/Pybricks/Ball_Balancer/README.md
 
 !/Spike/
 /Spike/*
