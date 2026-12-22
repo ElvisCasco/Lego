@@ -35,10 +35,11 @@ The hub is mounted at an angle, so the program tells Pybricks how it sits: `top_
 2. Open the program in either form:
    - **Blocks:** open it straight in Pybricks Code with [this link](https://code.pybricks.com/?open=learn/ball_balancer_blocks), or download [ball_balancer_blocks.py](https://pybricks.com/assets/programs/ball_balancer_blocks.py) and import it.
    - **Python:** create a new Python program and paste in the code from the [project page](https://pybricks.com/project/lego-mindstorms-ball-balancer/) ("Running it as a Python program").
-3. Hold the robot upright on the ball, keep it still, and press **Run**.
+3. **Let the gyro calibrate first:** after turning the hub on, leave the robot lying still on the desk or floor for a few seconds.
+4. Put the robot on top of the ball and hold it upright between your hands, keep it still, and press **Run**.
    - The program first checks that the gyro is ready. If the hub beeps once and stops, the gyro wasn't ready: hold the robot still and run it again.
    - The position at start counts as "upright", so start with the robot level.
-4. Let go. The robot keeps balancing until you stop the program.
+5. Carefully let go. Keep your hands close in case it falls, but don't push it: it needs to find its balance by itself. It keeps balancing until you stop the program.
 
 To use the hub with the LEGO SPIKE App again afterwards, restore the LEGO firmware. The steps are in [If the SPIKE app does not recognize the hub](../../Spike/Rubik_Solver/README.md#if-the-spike-app-does-not-recognize-the-hub).
 
