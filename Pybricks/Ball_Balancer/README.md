@@ -17,6 +17,10 @@ Everything for this robot comes from Pybricks, so this folder only describes it.
 | Python version | The same program as plain **Pybricks Python**, on the [project page](https://pybricks.com/project/lego-mindstorms-ball-balancer/) under "Running it as a Python program". |
 | [Building instructions (PDF)](https://pybricks.com/project/mindstorms-robot-inventor/balancer/ball-balancer-mindstorms-robot-inventor.pdf) | How to build the robot |
 
+## Building notes
+
+- **Page 2, step 5:** the small teal ball and the teal tube that slide onto the red axle under the frame are not necessary. When we built the robot, it worked without them, so you can leave them out.
+
 ## What you need
 
 - The LEGO MINDSTORMS Robot Inventor set (51515): hub, two motors, the small wheels and the ball.
