@@ -17,7 +17,14 @@
 !/Spike/Rubik_Solver/Rubik_5face.py
 !/Spike/Rubik_Solver/Rubik_5face.llsp3
 
+!/Mindstorms/
+/Mindstorms/*
+!/Mindstorms/Mindstorms_Getting_Started/
+
 # --- Kept local: third-party files, linked from the READMEs instead ---
 /Pybricks/StarterBot/starterbot-spike-prime-instructions.pdf
+
+# --- Kept local: projects saved by the SPIKE App, which store the hub's name and port ---
+/Mindstorms/Mindstorms_Getting_Started/**/*-[0-9].llsp3
 
 __pycache__/
