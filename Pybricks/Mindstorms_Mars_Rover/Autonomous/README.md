@@ -2,6 +2,23 @@
 
 Programs that make the rover drive on its own, with no remote control. It avoids obstacles and looks for red and cyan "Mars rocks" with its color sensor.
 
+## The mission
+
+The rover plays a small version of NASA's Perseverance mission: explore the ground and find interesting rocks to study. `Pybricks_Rover.py` names its two sensors after Perseverance's instruments:
+- **Mastcam** (the distance sensor) looks ahead for obstacles.
+- **SHERLOC** (the color sensor) looks down at the ground for rocks. On Perseverance, SHERLOC is on the robotic arm and studies rocks up close.
+
+Put a few red or cyan objects on the floor to act as rocks, then start the program. The rover:
+
+1. **Learns the ground.** It measures the floor color first, so the floor itself is never taken for a rock.
+2. **Explores.** It drives straight ahead, showing a beating heart on the hub.
+3. **Finds a rock.** When the color sensor sees red or cyan, the rover stops and swings its scan arm over the rock for 5 seconds. It beeps and shows a circle while it sees the rock color.
+4. **Avoids obstacles.** After a rock, or when something is closer than 50 cm, it backs up for 2 seconds, turns for 2 seconds, and explores in a new direction.
+
+With Pybricks it keeps exploring until you stop the program. The SPIKE App version adds an ending: when it finds the red ball, it stops, smiles, plays a tune and scrolls "I've found a rock!", and its mission is over.
+
+## Programs
+
 | Program | Platform | Hub firmware |
 | --- | --- | --- |
 | [Pybricks_Rover.py](Pybricks_Rover.py) | [Pybricks Code](https://code.pybricks.com) | [Pybricks](https://pybricks.com/learn/getting-started/install-pybricks/) |
@@ -19,12 +36,7 @@ This is the Pybricks Exploration Rover program, with two commands updated for cu
 4. Put the rover on the floor in an open space, with the color sensor at its lowest point, pointing at the floor. It measures the floor color first, so that a wooden floor is not taken for a red rock.
 5. Press **Run**. To stop, press **Stop** or the hub's center button.
 
-What the rover does:
-
-1. Shows a beating heart and drives straight ahead.
-2. Drives until something is closer than 50 cm or it sees a red or cyan rock.
-3. For a rock, it stops and swings its scan arm for 5 seconds, beeping and showing a circle while it sees the rock color.
-4. It then backs up for 2 seconds, turns for 2 seconds, and drives on.
+The rover then carries out the mission described in [The mission](#the-mission).
 
 ## With the SPIKE App: `Spike_Rover.py`
 
