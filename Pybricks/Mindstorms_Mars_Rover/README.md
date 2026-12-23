@@ -2,6 +2,21 @@
 
 A six-wheeled rover built only with parts from the LEGO MINDSTORMS Robot Inventor set (51515). It drives around, avoids obstacles, and looks for colored "Mars rocks" with its color sensor.
 
+## The mission
+
+The rover plays a small version of NASA's Perseverance mission: explore the ground and find interesting rocks to study. Its two sensors are named in the program after Perseverance's instruments:
+- **Mastcam** (the distance sensor) looks ahead for obstacles.
+- **SHERLOC** (the color sensor) looks down at the ground for rocks. On Perseverance, SHERLOC is on the robotic arm and studies rocks up close.
+
+Put a few red or cyan objects on the floor to act as rocks, then start the program. The rover:
+
+1. **Learns the ground.** It measures the floor color first, so the floor itself is never taken for a rock.
+2. **Explores.** It drives straight ahead, showing a beating heart on the hub.
+3. **Finds a rock.** When the color sensor sees red or cyan, the rover stops and swings its scan arm over the rock for 5 seconds. It beeps and shows a circle while it sees the rock color.
+4. **Avoids obstacles.** After a rock, or when something is closer than 50 cm, it backs up, turns, and explores in a new direction.
+
+It keeps exploring until you stop the program. The SPIKE App version adds an ending: when it finds the red ball, it celebrates with a tune and the message "I've found a rock!", and its mission is over.
+
 The model is the **Exploration Rover**, one of the Robot Inventor "Official Fan Inventions". Pybricks publishes its building instructions and program: [Exploration Rover - Pybricks](https://pybricks.com/projects/sets/mindstorms-robot-inventor/fan-inventions/exploration-rover/).
 
 ## Contents
