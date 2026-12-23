@@ -11,6 +11,10 @@
 !/Pybricks/Ball_Balancer/
 /Pybricks/Ball_Balancer/*
 !/Pybricks/Ball_Balancer/README.md
+!/Pybricks/Mindstorms_Mars_Rover/
+/Pybricks/Mindstorms_Mars_Rover/*
+!/Pybricks/Mindstorms_Mars_Rover/README.md
+!/Pybricks/Mindstorms_Mars_Rover/Autonomous/
 
 !/Spike/
 /Spike/*
