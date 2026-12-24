@@ -71,7 +71,7 @@ Settings near the top of `rover_rx.py`:
 
 ## Status
 
-Not tested on the robot yet. `rover_rx.py` and `remote_tx.py` were checked with a simulation of the Pybricks commands, with both the Pybricks 4 radio (`BLERadio`) and the older one, including single wrong sensor readings.
+`rover_rx.py` and `remote_tx.py` work on the robot with current Pybricks firmware (December 2026). They were also checked with a simulation of the Pybricks commands, with both the Pybricks 4 radio (`BLERadio`) and the older one, including single wrong sensor readings.
 
 ## Sources
 
