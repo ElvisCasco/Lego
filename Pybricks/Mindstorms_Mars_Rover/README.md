@@ -24,7 +24,7 @@ The model is the **Exploration Rover**, one of the Robot Inventor "Official Fan 
 | Folder or file | What it is |
 | --- | --- |
 | [Autonomous/](Autonomous/README.md) | The rover drives on its own: `Pybricks_Rover.py` for Pybricks, and `Spike_Rover.py` / `Spike_Rover.llsp3` for the LEGO SPIKE App |
-| [Remote/](Remote/README.md) | You drive the rover with a second hub used as a lever remote: building instructions for the remote, the remote's program and the rover's program, which drives like the StarterBot and scans the rocks it finds, all for Pybricks. *Still being tested: not on GitHub yet* |
+| [Remote/](Remote/README.md) | You drive the rover with a second hub used as a lever remote: building instructions for the remote, the remote's program and the rover's program, which drives like the StarterBot and scans the rocks it finds, all for Pybricks |
 | [exploration-rover.pdf](https://pybricks.com/projects/sets/mindstorms-robot-inventor/fan-inventions/exploration-rover/exploration-rover.pdf) | Building instructions for the rover (157 pages), on the Pybricks website |
 | [Build your Mars exploration rover (PDF)](https://esamultimedia.esa.int/docs/edu/T01_EN_Build_your_Mars_exploration_rover.pdf) | Background reading: ESA's classroom activity about LEGO Mars rovers, on the ESA website (see Sources) |
 

@@ -3,6 +3,7 @@
 /*
 !/.gitignore
 !/README.md
+!/.gitattributes
 
 # --- Finished projects ---
 !/Pybricks/
@@ -15,6 +16,7 @@
 /Pybricks/Mindstorms_Mars_Rover/*
 !/Pybricks/Mindstorms_Mars_Rover/README.md
 !/Pybricks/Mindstorms_Mars_Rover/Autonomous/
+!/Pybricks/Mindstorms_Mars_Rover/Remote/
 
 !/Spike/
 /Spike/*

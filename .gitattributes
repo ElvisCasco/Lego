@@ -1,0 +1,7 @@
+# Never change line endings in these files
+*.pdf binary
+*.io binary
+*.llsp3 binary
+*.lms binary
+*.png binary
+*.zip binary
