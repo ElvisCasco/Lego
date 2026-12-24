@@ -1,6 +1,6 @@
 # Mars Exploration Rover: autonomous programs
 
-Programs that make the rover drive on its own, with no remote control. It avoids obstacles and looks for red and cyan "Mars rocks" with its color sensor.
+Programs that make the rover drive on its own, with no remote control. It avoids obstacles and looks for red and yellow "Mars rocks" with its color sensor.
 
 ## The mission
 
@@ -8,14 +8,14 @@ The rover plays a small version of NASA's Perseverance mission: explore the grou
 - **Mastcam** (the distance sensor) looks ahead for obstacles.
 - **SHERLOC** (the color sensor) looks down at the ground for rocks. On Perseverance, SHERLOC is on the robotic arm and studies rocks up close.
 
-Put a few red or cyan objects on the floor to act as rocks, then start the program. The rover:
+Put a few red or yellow objects on the floor to act as rocks, then start the program. The rover:
 
 1. **Learns the ground.** It measures the floor color first, so the floor itself is never taken for a rock.
 2. **Explores.** It drives straight ahead, showing a beating heart on the hub.
-3. **Finds a rock.** When the color sensor sees red or cyan, the rover stops and swings its scan arm over the rock for 5 seconds. It beeps and shows a circle while it sees the rock color.
-4. **Avoids obstacles.** After a rock, or when something is closer than 50 cm, it backs up for 2 seconds, turns for 2 seconds, and explores in a new direction.
+3. **Finds a rock.** When the color sensor sees red or yellow, the rover stops and swings its scan arm over the rock for 5 seconds. It beeps and scrolls "I've found a rock!" on the hub, then beeps and shows a circle while it still sees the rock color.
+4. **Avoids obstacles.** After a rock, or when something is closer than 50 cm, it backs up, turns, and explores in a new direction (with Pybricks for 0.8 and 1 second, the SPIKE App version for 2 seconds each).
 
-With Pybricks it keeps exploring until you stop the program. The SPIKE App version adds an ending: when it finds the red ball, it stops, smiles, plays a tune and scrolls "I've found a rock!", and its mission is over.
+Both versions keep exploring until you stop the program. The SPIKE App version also smiles and plays a short tune at each rock.
 
 ## Programs
 
@@ -28,7 +28,7 @@ Build the rover first from [exploration-rover.pdf](https://pybricks.com/projects
 
 ## With Pybricks: `Pybricks_Rover.py`
 
-This is the Pybricks Exploration Rover program, with two commands updated for current Pybricks firmware: `Color.NONE` instead of `None` in `detectable_colors()`, and `display.icon()` instead of `display.image()`. The original program stops with "TypeError: can't convert NoneType to Color" on current firmware.
+This is the Pybricks Exploration Rover program, with two commands updated for current Pybricks firmware: `Color.NONE` instead of `None` in `detectable_colors()`, and `display.icon()` instead of `display.image()`. The original program stops with "TypeError: can't convert NoneType to Color" on current firmware. The rocks are red or yellow here; the original looked for red and cyan.
 
 1. Open [code.pybricks.com](https://code.pybricks.com) in Chrome or Edge.
 2. Turn on the rover hub, click the Bluetooth button and choose the hub.
@@ -37,6 +37,8 @@ This is the Pybricks Exploration Rover program, with two commands updated for cu
 5. Press **Run**. To stop, press **Stop** or the hub's center button.
 
 The rover then carries out the mission described in [The mission](#the-mission).
+
+**Speed:** `Pybricks_Rover.py` drives at 250°/s of the wheels, 2.5 times faster than Pybricks' original program (100). Change `DRIVE_SPEED` and `TURN_SPEED` near the top of the program; the backing up and turning times adjust by themselves. `ROCK_MESSAGE` is the message scrolled at a rock, and `TEXT_ON`/`TEXT_OFF` set how fast it scrolls. Keep `DRIVE_SPEED` at 350 or less: the rear motors turn 2.5 times faster than their wheels and cannot go faster than that.
 
 ## With the SPIKE App: `Spike_Rover.py`
 
@@ -53,13 +55,13 @@ If the hub has Pybricks firmware, the SPIKE App loses the Bluetooth connection s
 Or create a new **Python** project and paste in `Spike_Rover.py`, replacing the template code.
 
 Differences from the Pybricks version:
-- **Floor color:** like the original, the rover reads the floor color at start, and a floor that matches a rock color does not count as a rock. If the floor itself is red, it shows "FLOOR RED" and stops, because it could not tell the red ball from the floor.
-- **Red ball:** when it finds the red ball, it stops for good, smiles, plays a short tune and scrolls "I've found a rock!". Red and cyan rocks are still scanned as in the original.
+- **Floor color:** like the original, the rover reads the floor color at start, and a floor that matches a rock color does not count as a rock. A wooden floor can read as yellow: then only red objects count as rocks.
+- **Rocks:** red or yellow. At each rock it stops, smiles, plays a short tune and scrolls "I've found a rock!" while the scan arm swings, then backs up, turns and explores on.
 - **Gears:** SPIKE Python does not handle gear ratios, so the rear motors are run 2.5 times faster in the code.
 
 ## Status
 
-`Pybricks_Rover.py` works on the robot with current Pybricks firmware (December 2026). `Spike_Rover.py` was checked in a simulation of the SPIKE App commands and has not been tested on the robot yet.
+`Pybricks_Rover.py` works on the robot with current Pybricks firmware (December 2026), at the original speed. The faster speed (250) was checked in a simulation and still needs testing on the robot. `Spike_Rover.py` was checked in a simulation of the SPIKE App commands and has not been tested on the robot yet.
 
 ## Sources
 

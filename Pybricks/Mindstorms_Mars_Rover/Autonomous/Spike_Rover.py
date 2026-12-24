@@ -1,5 +1,7 @@
 # Mars Exploration Rover for the LEGO SPIKE app, Python editor (SPIKE 3).
-# Ported from the Pybricks version (Pybricks_Rover.py), same build and ports:
+# Ported from the Pybricks version (Pybricks_Rover.py), same build and ports.
+# Rocks are red or yellow. At each rock the rover stops, plays a tune and
+# scrolls "I've found a rock!" while the scan arm swings, then explores on.
 #
 # Ports:  A = Color sensor   B = Distance sensor
 #         C = left front wheel (also swings the scan arm)   D = right front wheel
@@ -13,8 +15,9 @@ import color
 import runloop
 import time
 
-# Colors of the "mars rocks" we want to detect. Cyan/teal reads as AZURE or TURQUOISE.
-ROCK_COLORS = [color.RED, color.AZURE, color.TURQUOISE]
+# Colors of the "mars rocks" we want to detect.
+ROCK_COLORS = [color.RED, color.YELLOW]
+ROCK_MESSAGE = "I've found a rock!"
 
 # The rear motors drive their wheels through one meshed gear train: 8 > 24 > 12 > 20.
 # The middle gears only pass the motion on, so the ratio is 20 / 8 = 2.5.
@@ -68,8 +71,17 @@ async def scan_rock(ms):
     # Stop the rover, then turn the left front motor to swing the scan arm.
     stop()
     motor.run(port.C, LEFT_FRONT * 100)
-
     start = time.ticks_ms()
+
+    # Announce the find: smile, a short tune, then scroll the message
+    # while the arm swings.
+    light_matrix.show_image(light_matrix.IMAGE_HAPPY)
+    await sound.beep(523, 200, 100)
+    await sound.beep(659, 200, 100)
+    await sound.beep(784, 400, 100)
+    await light_matrix.write(ROCK_MESSAGE)
+
+    # For the rest of the scan time, keep scanning.
     while time.ticks_diff(time.ticks_ms(), start) < ms:
         # If a rock color is detected, display it and make a sound.
         if sees_rock():
@@ -91,12 +103,8 @@ async def main():
     # Calibrate: make sure the color sensor is pointing at the floor when you start.
     floor_color = color_sensor.color(port.A)
 
-    # Don't start if the floor itself reads as red: the red ball couldn't be told apart.
-    if floor_color == color.RED:
-        await light_matrix.write("FLOOR RED")
-        return
-
-    # If the floor looks like another rock color, stop treating that color as a rock.
+    # If the floor looks like a rock color (a wooden floor can read as yellow),
+    # stop treating that color as a rock.
     if floor_color in ROCK_COLORS:
         ROCK_COLORS.remove(floor_color)
 
@@ -110,21 +118,7 @@ async def main():
             await runloop.sleep_ms(10)
             seen = color_sensor.color(port.A)
 
-        # If it's the red ball, stop all wheels, smile and announce the find.
-        if seen == color.RED:
-            stop()
-            light_matrix.show_image(light_matrix.IMAGE_HAPPY)
-            await sound.beep(523, 200, 100)
-            await sound.beep(659, 200, 100)
-            await sound.beep(784, 400, 100)
-            await light_matrix.write("I've found a rock!")
-
-            # Keep smiling until the program is stopped.
-            light_matrix.show_image(light_matrix.IMAGE_HAPPY)
-            while True:
-                await runloop.sleep_ms(1000)
-
-        # If it's another rock, scan it.
+        # If it's a rock, announce it and scan it.
         if seen in ROCK_COLORS:
             await scan_rock(5000)
 

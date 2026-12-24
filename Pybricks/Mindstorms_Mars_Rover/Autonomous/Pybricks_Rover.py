@@ -5,7 +5,9 @@
 # Copyright (c) 2018-2023 The Pybricks Authors. MIT License: see
 # LICENSE_Pybricks.txt in this folder. Changed for current Pybricks firmware:
 # Color.NONE instead of None in detectable_colors(), and display.icon()
-# instead of display.image().
+# instead of display.image(). Faster driving: DRIVE_SPEED and TURN_SPEED below.
+# At a rock the hub also scrolls "I've found a rock!" (ROCK_MESSAGE below).
+# Rocks are red or yellow (the original used red and cyan).
 #
 # Ports:  A = Color sensor   B = Distance sensor
 #         C = left front wheel (also swings the scan arm)   D = right front wheel
@@ -16,12 +18,27 @@ from pybricks.pupdevices import Motor, ColorSensor, UltrasonicSensor
 from pybricks.parameters import Port, Direction, Icon, Color
 from pybricks.tools import wait, StopWatch
 
+# ---- Speed settings (wheel degrees per second) ----
+# The original program drives at 100. The rear motors turn 2.5x faster than
+# their wheels and reach their limit at about 1000 deg/s, so keep DRIVE_SPEED
+# at 350 or less, or the rear wheels cannot keep up with the front ones.
+DRIVE_SPEED = 250
+TURN_SPEED = 200
+# Backing up and turning last less at higher speed, so the rover still backs
+# up and turns as far as in the original (2 seconds at speed 100).
+BACKUP_TIME = 2000 * 100 // DRIVE_SPEED
+TURN_TIME = 2000 * 100 // TURN_SPEED
+
+# Scrolled on the hub display when the rover finds a rock, while the arm scans.
+ROCK_MESSAGE = "I've found a rock!"
+TEXT_ON, TEXT_OFF = 200, 30   # ms each letter is shown, and the gap between letters
+
 
 class ExplorationRover():
     """Control the Mars Exploration Rover."""
 
-    # In this robot, we want to detect red and cyan/teal "mars rocks".
-    ROCK_COLORS = (Color.RED, Color.CYAN)
+    # In this robot, we want to detect red and yellow "mars rocks".
+    ROCK_COLORS = (Color.RED, Color.YELLOW)
 
     # These are the gears between the motor and the rear wheels.
     REAR_GEARS = (8, 24, 12, 20)
@@ -77,9 +94,13 @@ class ExplorationRover():
         # Stops the robot and moves the scan arm.
         self.stop()
         self.left_front_wheel.run(100)
-
-        # During the given duration, scan for rocks.
         watch = StopWatch()
+
+        # Tell everyone: beep and scroll the message while the arm swings.
+        self.hub.speaker.beep()
+        self.hub.display.text(ROCK_MESSAGE, TEXT_ON, TEXT_OFF)
+
+        # For the rest of the given duration, scan for rocks.
         while watch.time() < time:
 
             # If a rock color is detected, display it and make a sound.
@@ -106,7 +127,7 @@ rover.calibrate()
 # Drive around while watching out for colored rocks and obstacles.
 while True:
     # Start driving.
-    rover.drive(speed=100, steering=0)
+    rover.drive(speed=DRIVE_SPEED, steering=0)
 
     # Wait until we see a rock or another obstacle.
     while rover.sherloc.color() not in rover.ROCK_COLORS and rover.mast_cam.distance() > 500:
@@ -117,7 +138,7 @@ while True:
         rover.scan_rock(time=5000)
 
     # Back up.
-    rover.drive(speed=-100, steering=0, time=2000)
+    rover.drive(speed=-DRIVE_SPEED, steering=0, time=BACKUP_TIME)
 
     # Turn around.
-    rover.drive(speed=0, steering=100, time=2000)
+    rover.drive(speed=0, steering=TURN_SPEED, time=TURN_TIME)

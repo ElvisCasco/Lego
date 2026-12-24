@@ -8,14 +8,14 @@ The rover plays a small version of NASA's Perseverance mission: explore the grou
 - **Mastcam** (the distance sensor) looks ahead for obstacles.
 - **SHERLOC** (the color sensor) looks down at the ground for rocks. On Perseverance, SHERLOC is on the robotic arm and studies rocks up close.
 
-Put a few red or cyan objects on the floor to act as rocks, then start the program. The rover:
+Put a few red or yellow objects on the floor to act as rocks, then start the program. The rover:
 
 1. **Learns the ground.** It measures the floor color first, so the floor itself is never taken for a rock.
 2. **Explores.** It drives straight ahead, showing a beating heart on the hub.
-3. **Finds a rock.** When the color sensor sees red or cyan, the rover stops and swings its scan arm over the rock for 5 seconds. It beeps and shows a circle while it sees the rock color.
+3. **Finds a rock.** When the color sensor sees red or yellow, the rover stops and swings its scan arm over the rock for 5 seconds. It beeps and scrolls "I've found a rock!" on the hub, then beeps and shows a circle while it still sees the rock color.
 4. **Avoids obstacles.** After a rock, or when something is closer than 50 cm, it backs up, turns, and explores in a new direction.
 
-It keeps exploring until you stop the program. The SPIKE App version adds an ending: when it finds the red ball, it celebrates with a tune and the message "I've found a rock!", and its mission is over.
+It keeps exploring until you stop the program. The SPIKE App version does the same, and also smiles and plays a short tune at each rock.
 
 The model is the **Exploration Rover**, one of the Robot Inventor "Official Fan Inventions". Pybricks publishes its building instructions and program: [Exploration Rover - Pybricks](https://pybricks.com/projects/sets/mindstorms-robot-inventor/fan-inventions/exploration-rover/).
 
@@ -24,7 +24,7 @@ The model is the **Exploration Rover**, one of the Robot Inventor "Official Fan 
 | Folder or file | What it is |
 | --- | --- |
 | [Autonomous/](Autonomous/README.md) | The rover drives on its own: `Pybricks_Rover.py` for Pybricks, and `Spike_Rover.py` / `Spike_Rover.llsp3` for the LEGO SPIKE App |
-| [Remote/](Remote/README.md) | You drive the rover with a second hub used as a lever remote: building instructions for the remote, the remote's program and two rover programs (arcade or tank driving), all for Pybricks. *Still being tested: not on GitHub yet* |
+| [Remote/](Remote/README.md) | You drive the rover with a second hub used as a lever remote: building instructions for the remote, the remote's program and the rover's program, which drives like the StarterBot and scans the rocks it finds, all for Pybricks. *Still being tested: not on GitHub yet* |
 | [exploration-rover.pdf](https://pybricks.com/projects/sets/mindstorms-robot-inventor/fan-inventions/exploration-rover/exploration-rover.pdf) | Building instructions for the rover (157 pages), on the Pybricks website |
 | [Build your Mars exploration rover (PDF)](https://esamultimedia.esa.int/docs/edu/T01_EN_Build_your_Mars_exploration_rover.pdf) | Background reading: ESA's classroom activity about LEGO Mars rovers, on the ESA website (see Sources) |
 
@@ -34,8 +34,7 @@ The model is the **Exploration Rover**, one of the Robot Inventor "Official Fan 
 | --- | --- | --- | --- |
 | `Pybricks_Rover.py` | Autonomous | Pybricks | No |
 | `Spike_Rover.py` / `Spike_Rover.llsp3` | Autonomous | LEGO SPIKE App | No |
-| `Mars_Rover_Remote.py` + `remote_tx.py` | Remote | Pybricks | Yes, arcade driving like the [StarterBot](../StarterBot/README.md) |
-| `rover_rx.py` + `remote_tx.py` | Remote | Pybricks | Yes, tank driving |
+| `rover_rx.py` + `remote_tx.py` | Remote | Pybricks | Yes, driving like the StarterBot |
 
 ## Ports
 
@@ -56,7 +55,7 @@ The Pybricks programs and `Spike_Rover.py` need different firmware on the hub. A
 
 | You want to run | App | Firmware on the hub |
 | --- | --- | --- |
-| `Pybricks_Rover.py`, `Mars_Rover_Remote.py`, `rover_rx.py`, `remote_tx.py` | [Pybricks Code](https://code.pybricks.com) | Pybricks |
+| `Pybricks_Rover.py`, `rover_rx.py`, `remote_tx.py` | [Pybricks Code](https://code.pybricks.com) | Pybricks |
 | `Spike_Rover.py` / `Spike_Rover.llsp3` | SPIKE App 3 | LEGO |
 
 - **To use Pybricks:** follow [Installing Pybricks](https://pybricks.com/learn/getting-started/install-pybricks/).
