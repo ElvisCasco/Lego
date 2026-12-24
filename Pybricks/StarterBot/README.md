@@ -10,8 +10,8 @@ The [Pybricks StarterBot](https://pybricks.com/learn/building-a-robot/spike-prim
 | [StarterBot_Spike.llsp3](StarterBot_Spike.llsp3) | SPIKE app version of the square test, for hubs with standard LEGO firmware |
 | [starterbot_remote_RemoteX.py](starterbot_remote_RemoteX.py) | Program for the remote (**RemoteX**): reads the two levers and broadcasts their angles |
 | [starterbot_remote_RobotX_arcade.py](starterbot_remote_RobotX_arcade.py) | Program for the robot (**RobotX**): receives the angles, drives, and reacts to the sensors |
-| [starterbot_remote.io](starterbot_remote.io) | 3D model of the remote, for [BrickLink Studio](https://www.bricklink.com/v3/studio/download.page) |
-| [starterbot_remote_building_instructions.pdf](starterbot_remote_building_instructions.pdf) | Building instructions for the remote, in 10 steps, exported from the Studio model |
+| [starterbot_remote_building_instructions.io](starterbot_remote_building_instructions.io) | 3D model of the remote, for [BrickLink Studio](https://www.bricklink.com/v3/studio/download.page) |
+| [starterbot_remote_building_instructions.pdf](starterbot_remote_building_instructions.pdf) | Building instructions for the remote, in 11 steps, exported from the Studio model |
 | [starterbot_remote_instructions.pdf](starterbot_remote_instructions.pdf) | One-page operating guide (not building steps) |
 
 The robot's building instructions are on the [Pybricks website](https://pybricks.com/learn/building-a-robot/spike-prime/).
