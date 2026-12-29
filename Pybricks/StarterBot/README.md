@@ -11,12 +11,12 @@ The [Pybricks StarterBot](https://pybricks.com/learn/building-a-robot/spike-prim
 | [starterbot_remote_RemoteX.py](starterbot_remote_RemoteX.py) | Program for the remote (**RemoteX**): reads the two levers and broadcasts their angles |
 | [starterbot_remote_RobotX_arcade.py](starterbot_remote_RobotX_arcade.py) | Program for the robot (**RobotX**): receives the angles, drives, and reacts to the sensors |
 | [starterbot_remote_building_instructions.io](starterbot_remote_building_instructions.io) | 3D model of the remote, for [BrickLink Studio](https://www.bricklink.com/v3/studio/download.page) |
-| [starterbot_remote_building_instructions.pdf](starterbot_remote_building_instructions.pdf) | Building instructions for the remote, in 11 steps, exported from the Studio model |
-| [starterbot_remote_instructions.pdf](starterbot_remote_instructions.pdf) | One-page operating guide (not building steps) |
+| [starterbot_remote_building_instructions.pdf](starterbot_remote_building_instructions.pdf) | Building instructions for the remote: 11 steps on 11 pages, with a list of the 45 pieces, pulled-apart pictures, a view from below, and a last page with the cables and the program |
+| [starterbot_remote_instructions.pdf](starterbot_remote_instructions.pdf) | Operating guide (4 pages): starting, ports, all the moves, the sensor reactions and what to do if something is wrong |
 
 The robot's building instructions are on the [Pybricks website](https://pybricks.com/learn/building-a-robot/spike-prime/).
 
-The remote's instructions show the teal MINDSTORMS Robot Inventor hub. The yellow SPIKE Prime hub has the same shape and ports, so either one works. The cables are not shown: connect the left lever motor to port E and the right one to port F.
+The remote's instructions show the teal MINDSTORMS Robot Inventor hub. The yellow SPIKE Prime hub has the same shape and ports, so either one works. Connect the left lever motor to port E and the right one to port F, as the last page shows.
 
 ## What you need
 
@@ -80,7 +80,7 @@ All settings are near the top of `starterbot_remote_RobotX_arcade.py`:
 - `THROTTLE_SIGN`, `TURN_SIGN`: change to `-1` if a control feels inverted
 - `GAIN`, `MAX_SPEED`, `DEADZONE`: how strongly the robot responds to the levers
 
-If the sensors do not react, check that the color sensor is on port C and the distance sensor is on port D. The operating guide also mentions a sensor test program, which is not included here.
+If the sensors do not react, check that the color sensor is on port C and the distance sensor is on port D.
 
 ## Sources
 

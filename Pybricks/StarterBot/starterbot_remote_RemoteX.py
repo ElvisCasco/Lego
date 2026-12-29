@@ -9,8 +9,8 @@ from pybricks.tools import wait
 # Twist each lever to command left/right track speed.
 hub = PrimeHub(top_side=Axis.Z, front_side=Axis.X)
 radio = BLERadio(0, [])
-left_lever = Motor(Port.E, Direction.CLOCKWISE)
-right_lever = Motor(Port.F, Direction.COUNTERCLOCKWISE)
+left_lever = Motor(Port.E, Direction.COUNTERCLOCKWISE)
+right_lever = Motor(Port.F, Direction.CLOCKWISE)
 
 # Keep the levers soft and easy to twist by hand.
 left_lever.settings(max_voltage=2000)

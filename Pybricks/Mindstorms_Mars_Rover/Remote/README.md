@@ -21,9 +21,9 @@ The mission goes on until you stop the program: see how many rocks you can find.
 
 | File | What it is |
 | --- | --- |
-| [exploration_rover_remote_building_instructions.pdf](exploration_rover_remote_building_instructions.pdf) | Building instructions for the remote: 11 steps, exported from BrickLink Studio. The same remote as the [StarterBot](../../StarterBot/README.md)'s |
-| [exploration_rover_remote_building_instructions.io](exploration_rover_remote_building_instructions.io) | Studio model of the remote (35 pieces), for [BrickLink Studio](https://www.bricklink.com/v3/studio/download.page) |
-| [exploration_rover_driving_guide.pdf](exploration_rover_driving_guide.pdf) | How to drive with the remote (5 pages): every time you drive, first-time setup, how the levers work, all the moves, the rover's sounds and reactions, and what to do if something is wrong |
+| [exploration_rover_remote_building_instructions.pdf](exploration_rover_remote_building_instructions.pdf) | Building instructions for the remote: 11 steps on 11 pages, with a list of the 45 pieces, pulled-apart pictures, a view from below, and a last page with the cables and the program. The same remote as the [StarterBot](../../StarterBot/README.md)'s |
+| [exploration_rover_remote_building_instructions.io](exploration_rover_remote_building_instructions.io) | Studio model of the remote (45 pieces), for [BrickLink Studio](https://www.bricklink.com/v3/studio/download.page) |
+| [exploration_rover_driving_guide.pdf](exploration_rover_driving_guide.pdf) | How to drive with the remote (8 pages): what the levers do (page 2), first-time setup (pages 3-4), every time you drive (page 5), all the moves (page 6), the rover's sounds and reactions (page 7), and what to do if something is wrong (page 8) |
 | [remote_tx.py](remote_tx.py) | Program for the **remote** hub: reads the two levers and broadcasts their angles. Same as the StarterBot remote's program |
 | [rover_rx.py](rover_rx.py) | Program for the **rover**: drives like the [StarterBot](../../StarterBot/README.md) (left lever = forward/back, right lever = steering), avoids obstacles and scans the rocks it finds |
 

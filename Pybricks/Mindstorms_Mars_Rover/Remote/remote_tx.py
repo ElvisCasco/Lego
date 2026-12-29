@@ -30,8 +30,8 @@ try:
 except ImportError:
     hub = PrimeHub(top_side=Axis.Z, front_side=Axis.X, broadcast_channel=0)
     broadcast = hub.ble.broadcast
-left = Motor(Port.E, Direction.CLOCKWISE)
-right = Motor(Port.F, Direction.COUNTERCLOCKWISE)
+left = Motor(Port.E, Direction.COUNTERCLOCKWISE)
+right = Motor(Port.F, Direction.CLOCKWISE)
 
 # Angle 0 (= stop) is each motor's built-in zero mark, which the building
 # instructions line up with the lever pointing straight up.
