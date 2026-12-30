@@ -3,11 +3,14 @@
 #
 # Ports:  A and B = wheels   E = stand-up motor
 #         D = his right arm   C = his left arm
+#         F = distance sensor in front, under the hub (optional)
 #
-# START WITH HIM LYING FLAT (truck), ARMS ALONG THE BODY.
-# The program counts all angles from there. Before you stop it, transform him
-# back into a truck. If he is still standing after a stop, lay him down with
-# optimus_stage3_auto.py, TEST = 4.
+# START WITH THE ARMS ALONG THE BODY. He may lie flat or stand: the hub
+# remembers it, so the arrows never push him backward when he already stands.
+# If the hub shows "?", it doesn't know. Tell it with the arrows on his own hub:
+#         next to port E (<) = he is LYING FLAT now
+#         next to port F (>) = he is STANDING now
+# If it remembers wrong, hold that arrow while the program starts.
 #
 # Arrow buttons on his own hub, also without the remote:
 #         next to port F (>) = stand up   next to port E (<) = lie down
@@ -17,9 +20,12 @@
 #         yellow = transforming, or stopped halfway  green = robot, driving
 #         magenta = robot, the levers move the arms
 #         white = the levers move the body up and down
+#         orange = something is too close, he backs up and turns right
+
+from ustruct import pack, unpack
 
 from pybricks.hubs import PrimeHub
-from pybricks.pupdevices import Motor
+from pybricks.pupdevices import Motor, UltrasonicSensor
 from pybricks.parameters import Button, Color, Direction, Port
 from pybricks.tools import StopWatch, wait
 
@@ -33,6 +39,14 @@ ROBOT_RAMP = 200
 ARM_SPEED = 120     # degrees per second with the lever fully pushed
 ARM_UP = 160        # highest arm position: 0 = down, 90 = forward, 160 = up
 
+# Distance sensor: it looks where the cab points. As a robot that is behind him.
+# It can't measure well below about 50 mm. So he remembers the last good
+# measurement and counts the last centimeters with his wheels.
+STOP_DISTANCE = 20  # mm: this close, he stops, backs up and turns right
+SENSOR_MIN = 50     # mm: the sensor is not used below this while he drives
+BACK_UP = 50        # mm that he backs up
+TURN_RIGHT = 90     # degrees that he turns
+
 # ---- Tested on the robot in stages 1 to 3 ----
 LIFT_SPEED = 400
 GEAR_RATIO = 24
@@ -40,6 +54,10 @@ STANDING = 90
 
 LEVER_MAX = 45      # lever angle that counts as fully pushed
 DEADZONE = 8        # smaller lever angles count as the middle
+
+# Wheels of 56 mm, 96 mm apart: how far they turn to back up and to turn right.
+BACK_ANGLE = BACK_UP * 360 / (3.1416 * 56)
+TURN_ANGLE = TURN_RIGHT * 96 / 56
 
 # The radio works with Pybricks 4 (BLERadio) and with older firmware.
 try:
@@ -56,8 +74,62 @@ wheel_b = Motor(Port.B, Direction.COUNTERCLOCKWISE)
 lift = Motor(Port.E, Direction.COUNTERCLOCKWISE)
 right_arm = Motor(Port.D, Direction.COUNTERCLOCKWISE)
 left_arm = Motor(Port.C, Direction.CLOCKWISE)
-for motor in (lift, right_arm, left_arm):
+for motor in (right_arm, left_arm):
     motor.reset_angle(0)
+
+# ---- Memory: the hub remembers where the body is, also after a stop ----
+# It saves the motor's counter and its built-in marker. If the marker doesn't
+# match at the next start, the motor was turned by hand: then he asks you.
+MEMORY = b"OPT1"
+to_marker = 0           # marker = counter + to_marker
+
+
+def set_body(angle):
+    """Tell the program where the body is now, in motor degrees."""
+    global to_marker
+    to_marker += lift.angle() - angle
+    lift.reset_angle(angle)
+
+
+def save_body():
+    angle = lift.angle()
+    hub.system.storage(0, write=MEMORY + pack("<ii", angle, angle + to_marker))
+
+
+def remembered_body():
+    """Motor degrees at the last stop (flat = 0), or None if not known."""
+    data = hub.system.storage(0, read=12)
+    if data[:4] == MEMORY:
+        angle, marker = unpack("<ii", data[4:])
+        moved = (lift.angle() - marker + 180) % 360 - 180
+        if abs(moved) <= 45:
+            return angle + moved
+    return None
+
+
+start = remembered_body()
+hub_before = hub.buttons.pressed()   # buttons that were already pressed
+while start is None or Button.LEFT in hub_before or Button.RIGHT in hub_before:
+    if Button.LEFT in hub_before:
+        start = 0
+        break
+    if Button.RIGHT in hub_before:
+        start = STANDING * GEAR_RATIO
+        break
+    hub.display.char("?")
+    wait(10)
+    hub_before = hub.buttons.pressed()
+hub.display.off()
+set_body(start)
+save_body()
+saved = lift.angle()
+
+# The sensor is optional: without it he drives as before.
+try:
+    eyes = UltrasonicSensor(Port.F)
+except OSError:
+    eyes = None
+    print("No distance sensor in port F")
 
 SOUND_READY = ((600, 120),)
 SOUND_CONNECTED = ((500, 100), (800, 150))
@@ -66,6 +138,7 @@ SOUND_ARMS = ((900, 80), (900, 80))
 SOUND_DRIVE = ((900, 80),)
 SOUND_BODY = ((900, 80), (900, 80), (900, 80))
 SOUND_NO = ((250, 200),)
+SOUND_CLOSE = ((300, 80), (300, 80))
 SOUND_TRANSFORM = ((400, 80), (600, 80), (800, 80), (1000, 120))
 
 
@@ -146,7 +219,13 @@ body = Joint(lift, STANDING * GEAR_RATIO, LIFT_SPEED, lift.brake, 500)
 
 # BODY = the levers move the body, at any angle
 TRUCK, ROBOT, MOVING, HALFWAY, BODY = range(5)
-state = TRUCK
+if lift.angle() >= (STANDING - 3) * GEAR_RATIO:
+    state = ROBOT
+elif lift.angle() <= 3 * GEAR_RATIO:
+    state = TRUCK
+else:
+    state = HALFWAY
+print("Body at the start:", round(lift.angle() / GEAR_RATIO), "degrees")
 goal = 0                # where the body is going: 0 = flat, STANDING = up
 lifting = False         # the stand-up motor is running
 arm_mode = False        # the levers move the arms instead of the wheels
@@ -154,8 +233,12 @@ blocked = False
 connected = False
 need_middle = True      # the levers must be in the middle before they work
 counts = None           # press counters of the remote
-hub_before = ()         # buttons of his own hub that were already pressed
 speed_a = speed_b = 0
+escape = 0              # 0 = no, 1 = stopping, 2 = backing up, 3 = stopping, 4 = turning right, 5 = stopping
+noticed = False         # he already reacted to what is in front of the sensor
+start_a = start_b = 0
+near_at = None          # wheel position (mm) where he is STOP_DISTANCE from the thing
+far_watch = StopWatch() # how long the sensor sees nothing near
 sound = None
 lift_watch = StopWatch()
 clock = StopWatch()
@@ -263,6 +346,36 @@ while True:
             sound = SOUND_NO
             print("Halfway: move the body all the way up or down first")
 
+    # ---- Distance sensor: only while the levers drive ----
+    driving = connected and (state == TRUCK or (state == ROBOT and not arm_mode))
+    distance = eyes.distance() if eyes else 2000
+    # The levers push him towards the thing in front of the sensor.
+    towards = left_lever + right_lever
+    if state == ROBOT:
+        towards = -towards
+    position = (wheel_a.angle() + wheel_b.angle()) / 2 * 3.1416 * 56 / 360
+    if distance <= 100:
+        far_watch.reset()
+        if near_at is None or distance >= SENSOR_MIN:
+            # 12 mm earlier: the sensor is a little late, and he needs room to stop.
+            near_at = position + distance - STOP_DISTANCE - 12
+    elif far_watch.time() > 500:
+        near_at = None      # the thing is gone
+    if distance > 70:
+        noticed = False
+    if not driving:
+        escape = 0
+    elif not escape:
+        arrived = near_at is not None and towards > 0 and position >= near_at
+        # Something held in front of him while he stands still: he reacts at
+        # 40 mm, about the closest that the sensor can see.
+        held = distance <= 40 and towards == 0 and speed_a == 0 and speed_b == 0
+        if arrived or (held and not noticed):
+            escape = 1
+            noticed = True
+            near_at = None
+            print("Too close: he backs up")
+
     # ---- Wheels ----
     wanted_a = wanted_b = 0
     if state == TRUCK:
@@ -273,6 +386,35 @@ while True:
         # and the wheel in port A is on his left.
         wanted_a = -left_lever * ROBOT_SPEED
         wanted_b = -right_lever * ROBOT_SPEED
+    if escape:
+        wanted_a = wanted_b = 0
+        if escape in (1, 3, 5):
+            if speed_a == 0 and speed_b == 0:
+                if escape == 1:
+                    play(SOUND_CLOSE)
+                    clock.reset()
+                start_a, start_b = wheel_a.angle(), wheel_b.angle()
+                escape = (escape + 1) % 6
+        else:
+            # Both wheels turn the same amount: backward, or one back and one forward.
+            done = (abs(wheel_a.angle() - start_a) + abs(wheel_b.angle() - start_b)) / 2
+            left_over = (BACK_ANGLE if escape == 2 else TURN_ANGLE) - done
+            if left_over <= 3:
+                escape += 1
+            else:
+                # Fast at first, slowly at the end.
+                speed = max(40, min(120 if state == ROBOT else 250, left_over * 2))
+                wanted_a = -speed
+                wanted_b = -speed if escape == 2 else speed
+    elif wanted_a + wanted_b > 0:
+        # Driving towards the sensor's side: slower when something is near.
+        room = distance - STOP_DISTANCE if near_at is None else near_at - position
+        room = max(0, room)
+        limit = 100 + 2 * room if state == TRUCK else 80 + room
+        fastest = max(wanted_a, wanted_b)
+        if fastest > limit:
+            wanted_a = wanted_a * limit / fastest
+            wanted_b = wanted_b * limit / fastest
     step = (TRUCK_RAMP if lift.angle() < 10 * GEAR_RATIO else ROBOT_RAMP) * elapsed / 1000
     speed_a = ramp(speed_a, wanted_a, step)
     speed_b = ramp(speed_b, wanted_b, step)
@@ -347,9 +489,16 @@ while True:
                 blocked = True
                 print("Body blocked at", round(angle / GEAR_RATIO), "degrees")
 
+    # ---- Memory ----
+    if lift.angle() != saved:
+        save_body()
+        saved = lift.angle()
+
     # ---- Light ----
     if blocked or (not connected and state != MOVING):
         hub.light.on(Color.RED)
+    elif escape:
+        hub.light.on(Color.ORANGE)
     elif state == TRUCK:
         hub.light.on(Color.BLUE)
     elif state == ROBOT:

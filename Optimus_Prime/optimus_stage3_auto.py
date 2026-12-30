@@ -11,6 +11,8 @@
 # The program beeps 3 times and then starts.
 # To stop early, press the center button or Stop in Pybricks Code.
 
+from ustruct import pack, unpack
+
 from pybricks.hubs import PrimeHub
 from pybricks.pupdevices import Motor
 from pybricks.parameters import Port, Direction, Color
@@ -44,7 +46,38 @@ UP = 160           # arms up
 
 hub = PrimeHub()
 lift = Motor(Port.E, LIFT_DIRECTION)
-lift.reset_angle(0)
+# ---- Memory: the hub remembers where the body is, also after a stop ----
+# It saves the motor's counter and its built-in marker. If the marker doesn't
+# match at the next start, the motor was turned by hand: then the program
+# counts as if he lies flat.
+MEMORY = b"OPT1"
+to_marker = 0           # marker = counter + to_marker
+
+
+def set_body(angle):
+    """Tell the program where the body is now, in motor degrees."""
+    global to_marker
+    to_marker += lift.angle() - angle
+    lift.reset_angle(angle)
+
+
+def save_body():
+    angle = lift.angle()
+    hub.system.storage(0, write=MEMORY + pack("<ii", angle, angle + to_marker))
+
+
+def remembered_body():
+    """Motor degrees at the last stop (flat = 0), or None if not known."""
+    data = hub.system.storage(0, read=12)
+    if data[:4] == MEMORY:
+        angle, marker = unpack("<ii", data[4:])
+        moved = (lift.angle() - marker + 180) % 360 - 180
+        if abs(moved) <= 45:
+            return angle + moved
+    return None
+
+
+set_body(remembered_body() or 0)
 if TEST in (1, 2, 3):
     # Tests 0, 4 and 5 also work without the arm motors.
     right_arm = Motor(Port.D, RIGHT_ARM_DIRECTION)
@@ -66,9 +99,11 @@ def move_body(target):
             hub.light.on(Color.RED)
             print("Blocked at", round(lift.angle() / GEAR_RATIO), "degrees")
             return False
+        save_body()
         wait(10)
         time += 10
     lift.brake()
+    save_body()
     hub.light.on(Color.GREEN if target else Color.BLUE)
     print("Body angle:", round(lift.angle() / GEAR_RATIO), "degrees")
     return True
@@ -154,8 +189,9 @@ if TEST == 3:
             move_body(0)
 
 if TEST == 4:
-    # He is already standing, so the program starts counting from there.
-    lift.reset_angle(STANDING * GEAR_RATIO)
+    # You say that he is standing. That counts more than the memory.
+    if lift.angle() < 5 * GEAR_RATIO:
+        set_body(STANDING * GEAR_RATIO)
     move_body(0)
 
 if TEST == 5:

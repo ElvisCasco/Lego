@@ -12,7 +12,7 @@ An original fan design, built from the MINDSTORMS Robot Inventor (51515) and SPI
 | 2 | Truck base: two drive motors, wheels and hub | Built and tested: runs OK |
 | 3 | Two independent arms, each with its own motor | Built and tested: all tests work |
 | 4 | Chest, head and smokestacks | Built and tested: all tests work |
-| 5 | The two-lever remote and the driving programs | Built and running: he is driven with the remote, and the arms work |
+| 5 | The two-lever remote, the driving programs and a distance sensor | Built and tested: runs with the remote, and the Basic Mission works |
 
 ## Stage 1 files
 
@@ -82,10 +82,12 @@ No new motors, ports or programs: test it with `optimus_stage3_auto.py` and `opt
 
 | File | What it is |
 | --- | --- |
-| `optimus_stage5_instructions.pdf` | Building the remote (45 pieces, 11 steps), loading the programs with Pybricks, driving, transforming, arms and body, and the first test |
+| `optimus_stage5_instructions.pdf` | Building the remote (45 pieces, 11 steps), loading the programs with Pybricks, driving, transforming, arms and body, the first test, the Basic Mission, and the question mark on his hub |
+| `optimus_stage5.io` | BrickLink Studio model of the complete robot with the distance sensor |
 | `optimus_remote.io` | BrickLink Studio model of the remote |
 | `optimus_stage5_robot.py` | Pybricks program for Optimus's hub |
 | `optimus_stage5_remote.py` | Pybricks program for the remote's hub |
+| `final_stage_auto.py` | Basic Mission: a show without the remote |
 
 | Remote | As a truck | As a robot |
 | --- | --- | --- |
@@ -94,13 +96,62 @@ No new motors, ports or programs: test it with `optimus_stage3_auto.py` and `opt
 | Arrow on your right (next to port E) | - | Become a truck |
 | Small Bluetooth button | Switch the levers: drive, body | Switch the levers: drive, arms, body |
 
+**Distance sensor:** it sits in front, under the frame of the hub, held by two 5-long beams and 6 black pins, with its cable in port F. While the levers move the wheels, he drives slowly when something is near and stops about 2 cm from it. Then he backs up 5 cm and turns right 90 degrees. The sensor can't measure well below about 5 cm, so he counts the last centimeters with his wheels. If he stands still, he reacts to something held about 4 cm in front of the sensor. The sensor looks where the cab points, so as a robot it looks behind him. It is optional: without it he drives as before.
+
 The arrows on Optimus's own hub do the same as those on the remote, also when the remote is off.
 
-Optimus uses radio channel 5, so other robots don't react to it. Always start him lying flat, and transform him back into a truck before stopping the program.
+Optimus uses radio channel 5, so other robots don't react to it. Start with his arms along the body.
+
+The hub remembers whether his body is flat or standing, so the arrows never push him backward into the middle motor when he already stands.
+
+### His hub shows a question mark
+
+The **?** is not an error. `optimus_stage5_robot.py` doesn't know whether he lies flat or stands, so it asks you, and his body waits for your answer. Put his arms down along his body and press one arrow **on his own hub**, not on the remote:
+
+| He is now | Press the arrow |
+| --- | --- |
+| Lying flat (truck) | Next to port E (`<`) |
+| Standing straight up (robot) | Next to port F (`>`) |
+
+- **What happens then:** the ? disappears and he beeps once. He doesn't move: this press only answers the question.
+- **Choose carefully:** if you press E while he stands, he can be pushed backward into the middle motor.
+- **Pressed the wrong one?** Stop with the round button, and start again while you hold the correct arrow, until you hear the beep.
+- **He is halfway?** Neither answer is right. Stop the program, turn the stand-up motor by hand until he is flat, start again and press E.
+- **When you see it:** normally only the first time. It can come back if you turn the stand-up motor by hand or update the Pybricks firmware.
+
+## Basic Mission
+
+`final_stage_auto.py` is a show without the remote. It takes about 45 seconds:
+
+1. As a truck, he drives a square of 50 cm: forward and turn, 4 times.
+2. He transforms into a robot.
+3. Right arm up and down.
+4. Left arm up and down.
+5. Both arms up and down at the same time.
+6. He lies down again as a truck, ready for the next start.
+
+**How to run it**
+
+1. Put him on a flat floor with about 1 m free on all sides.
+2. Lay him flat, with his arms along the body.
+3. Import `final_stage_auto.py` in [Pybricks Code](https://code.pybricks.com/), connect to Optimus's hub and click Run.
+4. He beeps 3 times and starts. Don't touch him while he beeps: the gyro needs him to be still. To stop early, press the round button on his hub.
+5. To use the remote again, load `optimus_stage5_robot.py` again.
+
+| Setting | Now | What it does |
+| --- | --- | --- |
+| `TURN` | `"right"` | `"left"` drives the square the other way round |
+| `SIDE` | `500` | Side of the square in mm |
+| `CORNER` | `90` | Degrees at each corner. The gyro in his hub measures the turn, and he corrects it by himself |
+| `LIE_DOWN` | `True` | `False` leaves him standing at the end |
+
+**Something in front of him:** while he drives the square, he brakes when the distance sensor sees something at 6 cm, and stops about 2 to 4 cm from it. The light turns orange, he backs up 5 cm and beeps twice. When you take the thing away, he finishes the square. The sensor can't measure well below about 5 cm, so he can't wait until exactly 2 cm.
+
+A red light means that he stopped the show, because his body or an arm is blocked. Take away what blocks him, move his arms down by hand and start again. The pictures are on page 20 of `optimus_stage5_instructions.pdf`.
 
 ## Program your own moves
 
-`optimus_body_moves.py` moves the body up and down without the remote: list the angles at the end of the program (0 = flat, 90 = standing). Set `START` to where the body is before you run it.
+`optimus_body_moves.py` moves the body up and down without the remote: list the angles at the end of the program (0 = flat, 90 = standing). The hub remembers where the body is; if it remembers wrong, set `START` to 0 (flat) or 90 (standing) once.
 
 ## Sources
 
