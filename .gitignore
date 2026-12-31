@@ -38,7 +38,4 @@
 # --- Kept local: projects saved by the SPIKE App, which store the hub's name and port ---
 /Mindstorms/Mindstorms_Getting_Started/**/*-[0-9].llsp3
 
-# --- Kept local: scripts that only run on this computer ---
-/Optimus_Prime/design_scripts/
-
 __pycache__/
