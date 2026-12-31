@@ -4,6 +4,14 @@ Our own design: a truck that stands up by motor and becomes a robot that rolls o
 
 An original fan design, built from the MINDSTORMS Robot Inventor (51515) and SPIKE Prime (45678) sets together, and programmed with [Pybricks](https://pybricks.com/). Build the stages in order; each one has its own instructions and test.
 
+## Folders
+
+| Folder | What is in it |
+| --- | --- |
+| [`pdf`](pdf/) | Building instructions of the five stages |
+| [`building`](building/) | BrickLink Studio models (`.io`) of the robot and the remote |
+| [`programs`](programs/) | Pybricks programs (`.py`) for the tests, the remote control and the Basic Mission |
+
 ## Stages
 
 | Stage | What | Status |
@@ -18,10 +26,10 @@ An original fan design, built from the MINDSTORMS Robot Inventor (51515) and SPI
 
 | File | What it is |
 | --- | --- |
-| `optimus_stage1_instructions.pdf` | Building instructions: 43 pieces, 8 steps, and the test |
-| `optimus_stage1.io` | BrickLink Studio model |
-| `optimus_stage1_test.py` | Pybricks test program: hold right to stand up, left to lie down (motor in port E) |
-| `optimus_stage1_auto.py` | The same test without buttons: beeps, stands up, waits and lies down (first run: only 15 degrees) |
+| [`optimus_stage1_instructions.pdf`](pdf/optimus_stage1_instructions.pdf) | Building instructions: 43 pieces, 8 steps, and the test |
+| [`optimus_stage1.io`](building/optimus_stage1.io) | BrickLink Studio model |
+| [`optimus_stage1_test.py`](programs/optimus_stage1_test.py) | Pybricks test program: hold right to stand up, left to lie down (motor in port E) |
+| [`optimus_stage1_auto.py`](programs/optimus_stage1_auto.py) | The same test without buttons: beeps, stands up, waits and lies down (first run: only 15 degrees) |
 
 The motor turns a worm gear, which turns a 24-tooth gear on the axle of the body: 24 motor turns make one turn of the body, so standing up takes 6 motor turns. A worm gear can't be turned from the other side, so he should stay standing with the motor off.
 
@@ -31,10 +39,10 @@ The motor turns a worm gear, which turns a 24-tooth gear on the axle of the body
 
 | File | What it is |
 | --- | --- |
-| `optimus_stage2_instructions.pdf` | Building instructions: 50 more pieces, 8 steps, cables and the test |
-| `optimus_stage2.io` | BrickLink Studio model of stages 1 and 2 together |
-| `optimus_stage2_test.py` | Pybricks test program: right button drives, left button stands up or lies down |
-| `optimus_stage2_auto.py` | The same test without buttons, in four parts: set `TEST` to 1, 2, 3 or 4 |
+| [`optimus_stage2_instructions.pdf`](pdf/optimus_stage2_instructions.pdf) | Building instructions: 50 more pieces, 8 steps, cables and the test |
+| [`optimus_stage2.io`](building/optimus_stage2.io) | BrickLink Studio model of stages 1 and 2 together |
+| [`optimus_stage2_test.py`](programs/optimus_stage2_test.py) | Pybricks test program: right button drives, left button stands up or lies down |
+| [`optimus_stage2_auto.py`](programs/optimus_stage2_auto.py) | The same test without buttons, in four parts: set `TEST` to 1, 2, 3 or 4 |
 
 | Port | Motor |
 | --- | --- |
@@ -48,9 +56,9 @@ The motor turns a worm gear, which turns a 24-tooth gear on the axle of the body
 
 | File | What it is |
 | --- | --- |
-| `optimus_stage3_instructions.pdf` | Building instructions: 32 more pieces, 4 steps, cables and the test |
-| `optimus_stage3.io` | BrickLink Studio model of stages 1 to 3 together |
-| `optimus_stage3_auto.py` | Pybricks test program without buttons, in parts: set `TEST` to 0 (stand up and lie down again), 5 (stand up and stay), 1 and 2 (arms), 4 (lie down) or 3 (everything) |
+| [`optimus_stage3_instructions.pdf`](pdf/optimus_stage3_instructions.pdf) | Building instructions: 32 more pieces, 4 steps, cables and the test |
+| [`optimus_stage3.io`](building/optimus_stage3.io) | BrickLink Studio model of stages 1 to 3 together |
+| [`optimus_stage3_auto.py`](programs/optimus_stage3_auto.py) | Pybricks test program without buttons, in parts: set `TEST` to 0 (stand up and lie down again), 5 (stand up and stay), 1 and 2 (arms), 4 (lie down) or 3 (everything) |
 
 | Port | Motor |
 | --- | --- |
@@ -73,21 +81,21 @@ All other pieces for stage 3 are in the Robot Inventor set.
 
 | File | What it is |
 | --- | --- |
-| `optimus_stage4_instructions.pdf` | Building instructions: 63 more pieces, 5 steps, the test and optional red and blue pieces |
-| `optimus_stage4.io` | BrickLink Studio model of the complete robot |
+| [`optimus_stage4_instructions.pdf`](pdf/optimus_stage4_instructions.pdf) | Building instructions: 63 more pieces, 5 steps, the test and optional red and blue pieces |
+| [`optimus_stage4.io`](building/optimus_stage4.io) | BrickLink Studio model of the complete robot |
 
-No new motors, ports or programs: test it with `optimus_stage3_auto.py` and `optimus_stage2_auto.py`. All pieces are in the Robot Inventor set (51515).
+No new motors, ports or programs: test it with [`optimus_stage3_auto.py`](programs/optimus_stage3_auto.py) and [`optimus_stage2_auto.py`](programs/optimus_stage2_auto.py). All pieces are in the Robot Inventor set (51515).
 
 ## Stage 5 files
 
 | File | What it is |
 | --- | --- |
-| `optimus_stage5_instructions.pdf` | Building the remote (45 pieces, 11 steps), loading the programs with Pybricks, driving, transforming, arms and body, the first test, the Basic Mission, and the question mark on his hub |
-| `optimus_stage5.io` | BrickLink Studio model of the complete robot with the distance sensor |
-| `optimus_remote.io` | BrickLink Studio model of the remote |
-| `optimus_stage5_robot.py` | Pybricks program for Optimus's hub |
-| `optimus_stage5_remote.py` | Pybricks program for the remote's hub |
-| `final_stage_auto.py` | Basic Mission: a show without the remote |
+| [`optimus_stage5_instructions.pdf`](pdf/optimus_stage5_instructions.pdf) | Building the remote (45 pieces, 11 steps), loading the programs with Pybricks, driving, transforming, arms and body, the first test, the Basic Mission, and the question mark on his hub |
+| [`optimus_stage5.io`](building/optimus_stage5.io) | BrickLink Studio model of the complete robot with the distance sensor |
+| [`optimus_remote.io`](building/optimus_remote.io) | BrickLink Studio model of the remote |
+| [`optimus_stage5_robot.py`](programs/optimus_stage5_robot.py) | Pybricks program for Optimus's hub |
+| [`optimus_stage5_remote.py`](programs/optimus_stage5_remote.py) | Pybricks program for the remote's hub |
+| [`final_stage_auto.py`](programs/final_stage_auto.py) | Basic Mission: a show without the remote |
 
 | Remote | As a truck | As a robot |
 | --- | --- | --- |
@@ -116,7 +124,7 @@ The hub remembers whether his body is flat or standing, so the arrows never push
 
 ### His hub shows a question mark
 
-The **?** is not an error. `optimus_stage5_robot.py` doesn't know whether he lies flat or stands, so it asks you, and his body waits for your answer. Put his arms down along his body and press one arrow **on his own hub**, not on the remote:
+The **?** is not an error. [`optimus_stage5_robot.py`](programs/optimus_stage5_robot.py) doesn't know whether he lies flat or stands, so it asks you, and his body waits for your answer. Put his arms down along his body and press one arrow **on his own hub**, not on the remote:
 
 | He is now | Press the arrow |
 | --- | --- |
@@ -131,7 +139,7 @@ The **?** is not an error. `optimus_stage5_robot.py` doesn't know whether he lie
 
 ## Basic Mission
 
-`final_stage_auto.py` is a show without the remote. It takes about 40 seconds:
+[`final_stage_auto.py`](programs/final_stage_auto.py) is a show without the remote. It takes about 40 seconds:
 
 1. As a truck, he drives a square of 25 cm: forward and turn, 4 times.
 2. He transforms into a robot.
@@ -144,9 +152,9 @@ The **?** is not an error. `optimus_stage5_robot.py` doesn't know whether he lie
 
 1. Put him on a flat floor with about 60 cm free on all sides.
 2. Lay him flat, with his arms along the body.
-3. Import `final_stage_auto.py` in [Pybricks Code](https://code.pybricks.com/), connect to Optimus's hub and click Run.
+3. Import [`final_stage_auto.py`](programs/final_stage_auto.py) in [Pybricks Code](https://code.pybricks.com/), connect to Optimus's hub and click Run.
 4. He beeps 3 times and starts. Don't touch him while he beeps: the gyro needs him to be still. To stop early, press the round button on his hub.
-5. To use the remote again, load `optimus_stage5_robot.py` again.
+5. To use the remote again, load [`optimus_stage5_robot.py`](programs/optimus_stage5_robot.py) again.
 
 | Setting | Now | What it does |
 | --- | --- | --- |
@@ -157,11 +165,11 @@ The **?** is not an error. `optimus_stage5_robot.py` doesn't know whether he lie
 
 **Something in front of him:** while he drives the square, he brakes when the distance sensor sees something at 6 cm, and stops about 2 to 4 cm from it. The light turns orange, he backs up 5 cm and beeps twice. When you take the thing away, he finishes the square. The sensor can't measure well below about 5 cm, so he can't wait until exactly 2 cm.
 
-A red light means that he stopped the show, because his body or an arm is blocked. Take away what blocks him, move his arms down by hand and start again. The pictures are on page 20 of `optimus_stage5_instructions.pdf`.
+A red light means that he stopped the show, because his body or an arm is blocked. Take away what blocks him, move his arms down by hand and start again. The pictures are on page 20 of [`optimus_stage5_instructions.pdf`](pdf/optimus_stage5_instructions.pdf).
 
 ## Program your own moves
 
-`optimus_body_moves.py` moves the body up and down without the remote: list the angles at the end of the program (0 = flat, 90 = standing). The hub remembers where the body is; if it remembers wrong, set `START` to 0 (flat) or 90 (standing) once.
+[`optimus_body_moves.py`](programs/optimus_body_moves.py) moves the body up and down without the remote: list the angles at the end of the program (0 = flat, 90 = standing). The hub remembers where the body is; if it remembers wrong, set `START` to 0 (flat) or 90 (standing) once.
 
 ## Sources
 
