@@ -296,8 +296,23 @@ while True:
             left_lever = right_lever = 0
 
     # ---- Buttons ----
+    # Bluetooth button of the remote. Robot: wheels <-> arms.  Truck: wheels <-> body.
+    # Robot arrow when he is already a robot: the levers move the body.
     already = (state == ROBOT and press_robot) or (state == TRUCK and press_truck)
-    if already:
+    to_body = ((state == ROBOT and press_robot and connected)
+               or (press_levers and state in (TRUCK, HALFWAY)
+                   and not press_robot and not press_truck))
+    if to_body:
+        state = BODY
+        arm_mode = False
+        blocked = False
+        for joint in arms + (body,):
+            joint.blocked = 0
+        need_middle = True
+        left_lever = right_lever = 0
+        sound = SOUND_BODY
+        print("Levers: body")
+    elif already:
         sound = SOUND_NO
     elif press_robot or press_truck:
         blocked = False
@@ -316,24 +331,15 @@ while True:
             arm_mode = False
             sound = SOUND_TRANSFORM
     elif press_levers:
-        # Robot: drive, arms, body, drive...   Truck: drive, body, drive...
         angle = lift.angle() / GEAR_RATIO
         need_middle = True
         left_lever = right_lever = 0
         if state == MOVING:
             sound = SOUND_NO
-        elif state == ROBOT and not arm_mode:
-            arm_mode = True
-            sound = SOUND_ARMS
-            print("Levers: arms")
-        elif state != BODY:
-            state = BODY
-            arm_mode = False
-            blocked = False
-            for joint in arms + (body,):
-                joint.blocked = 0
-            sound = SOUND_BODY
-            print("Levers: body")
+        elif state == ROBOT:
+            arm_mode = not arm_mode
+            sound = SOUND_ARMS if arm_mode else SOUND_DRIVE
+            print("Levers: arms" if arm_mode else "Levers: wheels")
         elif angle >= STANDING - 1.5 or angle <= 1.5:
             # He only drives when he is completely up or down.
             body.hold()
@@ -341,7 +347,7 @@ while True:
             blocked = False
             state = ROBOT if angle > 45 else TRUCK
             sound = SOUND_DRIVE
-            print("Levers: drive")
+            print("Levers: wheels")
         else:
             sound = SOUND_NO
             print("Halfway: move the body all the way up or down first")

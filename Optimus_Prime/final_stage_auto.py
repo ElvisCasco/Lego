@@ -1,7 +1,7 @@
 # Optimus Prime: a show without the remote
 # Runs on Optimus's hub with Pybricks. It starts by itself after 3 beeps.
 #
-# 1. As a truck he drives a square of 50 cm.
+# 1. As a truck he drives a square of 25 cm.
 # 2. He transforms into a robot.
 # 3. Right arm up and down, left arm up and down, both arms up and down.
 # 4. He lies down again, ready for the next start.
@@ -9,7 +9,7 @@
 # Ports:  A and B = wheels   E = stand-up motor   D = his right arm
 #         C = his left arm   F = distance sensor (optional)
 #
-# START WITH THE ARMS ALONG THE BODY, on a flat floor with about 1 m of free
+# START WITH THE ARMS ALONG THE BODY, on a flat floor with about 60 cm of free
 # space on all sides. If he is standing, he lies down first.
 # To stop early, press the center button or Stop in Pybricks Code.
 
@@ -22,7 +22,7 @@ from pybricks.robotics import DriveBase
 from pybricks.tools import wait
 
 # ---- Settings you can change ----
-SIDE = 500            # side of the square in mm (500 = 50 cm)
+SIDE = 250            # side of the square in mm (250 = 25 cm)
 TURN = "right"        # which way he turns at the corners: "right" or "left"
 CORNER = 90           # degrees at each corner, measured with the gyro in his hub
 LIE_DOWN = True       # False = he stays standing at the end

@@ -6,7 +6,9 @@
 # Arrow next to port F     become a ROBOT (stand up)     on your left
 # Arrow next to port E     become a TRUCK (lie down)     on your right
 #                          either arrow while he transforms = stop
-# Small Bluetooth button   switch the levers: drive, arms, body
+# Small Bluetooth button   robot: switch the levers between WHEELS and ARMS
+#                          truck: switch the levers between wheels and body
+# Arrow next to F again    when he already stands: the levers move the body
 # Round center button      stops this program: Optimus stops by himself
 #
 # Left and right are as you hold the remote, motors pointing away from you.

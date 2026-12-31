@@ -92,9 +92,19 @@ No new motors, ports or programs: test it with `optimus_stage3_auto.py` and `opt
 | Remote | As a truck | As a robot |
 | --- | --- | --- |
 | Left and right lever | Wheels, or the body up and down | Wheels, arms, or the body up and down |
-| Arrow on your left (next to port F) | Become a robot | - |
+| Arrow on your left (next to port F) | Become a robot | The levers move the body up and down |
 | Arrow on your right (next to port E) | - | Become a truck |
-| Small Bluetooth button | Switch the levers: drive, body | Switch the levers: drive, arms, body |
+| Small Bluetooth button | Switch the levers between wheels and body | **Switch the levers between wheels and arms** |
+
+### Moving the arms, step by step
+
+1. Press the arrow next to F on the remote. Wait until he stands: **green** light, the levers move the wheels.
+2. Press the **small Bluetooth button** on the remote once: two beeps and a **magenta** light. Now the levers move the arms.
+3. Let both levers rest in the middle for a moment.
+4. Left lever forward: his left arm goes up. Pull it back: it goes down. The right lever does the same with his right arm. Let go and the arm stays where it is.
+5. Press the small Bluetooth button once more: one beep, **green** light, and the levers move the wheels again. The arms stay where they are.
+
+Each press switches between wheels and arms. As a truck the arms can't move, because they would hit the floor.
 
 **Distance sensor:** it sits in front, under the frame of the hub, held by two 5-long beams and 6 black pins, with its cable in port F. While the levers move the wheels, he drives slowly when something is near and stops about 2 cm from it. Then he backs up 5 cm and turns right 90 degrees. The sensor can't measure well below about 5 cm, so he counts the last centimeters with his wheels. If he stands still, he reacts to something held about 4 cm in front of the sensor. The sensor looks where the cab points, so as a robot it looks behind him. It is optional: without it he drives as before.
 
@@ -121,9 +131,9 @@ The **?** is not an error. `optimus_stage5_robot.py` doesn't know whether he lie
 
 ## Basic Mission
 
-`final_stage_auto.py` is a show without the remote. It takes about 45 seconds:
+`final_stage_auto.py` is a show without the remote. It takes about 40 seconds:
 
-1. As a truck, he drives a square of 50 cm: forward and turn, 4 times.
+1. As a truck, he drives a square of 25 cm: forward and turn, 4 times.
 2. He transforms into a robot.
 3. Right arm up and down.
 4. Left arm up and down.
@@ -132,7 +142,7 @@ The **?** is not an error. `optimus_stage5_robot.py` doesn't know whether he lie
 
 **How to run it**
 
-1. Put him on a flat floor with about 1 m free on all sides.
+1. Put him on a flat floor with about 60 cm free on all sides.
 2. Lay him flat, with his arms along the body.
 3. Import `final_stage_auto.py` in [Pybricks Code](https://code.pybricks.com/), connect to Optimus's hub and click Run.
 4. He beeps 3 times and starts. Don't touch him while he beeps: the gyro needs him to be still. To stop early, press the round button on his hub.
@@ -141,7 +151,7 @@ The **?** is not an error. `optimus_stage5_robot.py` doesn't know whether he lie
 | Setting | Now | What it does |
 | --- | --- | --- |
 | `TURN` | `"right"` | `"left"` drives the square the other way round |
-| `SIDE` | `500` | Side of the square in mm |
+| `SIDE` | `250` | Side of the square in mm |
 | `CORNER` | `90` | Degrees at each corner. The gyro in his hub measures the turn, and he corrects it by himself |
 | `LIE_DOWN` | `True` | `False` leaves him standing at the end |
 
